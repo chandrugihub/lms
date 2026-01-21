@@ -1,0 +1,4695 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduVerse - Premium Learning Platform</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      /* Updated Color Scheme - Muted Professional Palette */
+      --primary: #5B6DCD;
+      --primary-dark: #4A5BB8;
+      --secondary: #7C5CFC;
+      --accent: #4ECDC4;
+      --success: #6BCF7F;
+      --warning: #F7B731;
+      --danger: #FC5C65;
+      --dark: #1A1B3A;
+      --dark-light: #242548;
+      --gray: #6C7293;
+      --gray-light: #A6B0CF;
+      --light: #F0F3FA;
+      --white: #FFFFFF;
+      --glass-bg: rgba(255, 255, 255, 0.1);
+      --glass-border: rgba(255, 255, 255, 0.15);
+      --shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      --shadow-lg: 0 35px 60px -15px rgba(0, 0, 0, 0.3);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      height: 100%;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(135deg, #1A1B3A 0%, #2D2E5F 50%, #3D3E6F 100%);
+      color: var(--white);
+      min-height: 100%;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--dark);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--primary);
+      border-radius: 10px;
+    }
+
+    /* Utility Classes */
+    .hidden {
+      display: none !important;
+    }
+
+    .fade-in {
+      animation: fadeIn 0.5s ease forwards;
+    }
+
+    .fade-out {
+      animation: fadeOut 0.3s ease forwards;
+    }
+
+    .slide-up {
+      animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .slide-down {
+      animation: slideDown 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes fadeOut {
+      from { opacity: 1; }
+      to { opacity: 0; }
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes checkmark {
+      0% { stroke-dashoffset: 100; }
+      100% { stroke-dashoffset: 0; }
+    }
+
+    @keyframes scaleIn {
+      from { transform: scale(0.9); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes ripple {
+      to { transform: scale(4); opacity: 0; }
+    }
+
+    /* Glass Card */
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .glass-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Gradient Button */
+    .btn-gradient {
+      position: relative;
+      padding: 14px 32px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      border: none;
+      border-radius: 14px;
+      color: white;
+      font-weight: 600;
+      font-size: 15px;
+      cursor: pointer;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-gradient:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 20px 40px -10px rgba(91, 109, 205, 0.5);
+    }
+
+    .btn-gradient:active {
+      transform: translateY(0);
+    }
+
+    .btn-gradient .ripple {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.4);
+      transform: scale(0);
+      animation: ripple 0.6s linear;
+      pointer-events: none;
+    }
+
+    .btn-secondary {
+      padding: 12px 24px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      color: white;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    /* ==================== NAVBAR ==================== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 16px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(26, 27, 58, 0.8);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--glass-border);
+      transition: all 0.3s ease;
+    }
+
+    .navbar.scrolled {
+      padding: 12px 40px;
+      background: rgba(26, 27, 58, 0.95);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 24px;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      color: white;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--gray-light);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s ease;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--primary);
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: white;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: white;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    /* ==================== LANDING PAGE ==================== */
+    .landing-page {
+      padding-top: 80px;
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 80px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 30% 20%, rgba(91, 109, 205, 0.3) 0%, transparent 50%),
+                  radial-gradient(ellipse at 70% 80%, rgba(124, 92, 252, 0.2) 0%, transparent 50%),
+                  radial-gradient(ellipse at 50% 50%, rgba(78, 205, 196, 0.1) 0%, transparent 70%);
+      animation: gradientMove 15s ease infinite;
+      background-size: 200% 200%;
+    }
+
+    .hero-particles {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      max-width: 900px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 20px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 100px;
+      font-size: 14px;
+      color: var(--accent);
+      margin-bottom: 32px;
+      animation: slideDown 0.8s ease forwards;
+    }
+
+    .hero-badge i {
+      animation: pulse 2s ease infinite;
+    }
+
+    .hero h1 {
+      font-size: clamp(40px, 7vw, 80px);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 24px;
+      background: linear-gradient(135deg, #ffffff 0%, #A6B0CF 50%, #7C5CFC 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: slideUp 0.8s ease forwards;
+      animation-delay: 0.1s;
+      opacity: 0;
+    }
+
+    .hero p {
+      font-size: clamp(16px, 2vw, 20px);
+      color: var(--gray-light);
+      max-width: 600px;
+      margin: 0 auto 40px;
+      animation: slideUp 0.8s ease forwards;
+      animation-delay: 0.2s;
+      opacity: 0;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: slideUp 0.8s ease forwards;
+      animation-delay: 0.3s;
+      opacity: 0;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 48px;
+      justify-content: center;
+      margin-top: 80px;
+      animation: slideUp 0.8s ease forwards;
+      animation-delay: 0.4s;
+      opacity: 0;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 40px;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .stat-label {
+      color: var(--gray-light);
+      font-size: 14px;
+      margin-top: 4px;
+    }
+
+    /* Features Section */
+    .features-section {
+      padding: 120px 40px;
+      position: relative;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      padding: 6px 16px;
+      background: rgba(91, 109, 205, 0.2);
+      border-radius: 100px;
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 16px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(32px, 4vw, 48px);
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .section-header p {
+      color: var(--gray-light);
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .feature-card {
+      padding: 32px;
+      text-align: center;
+    }
+
+    .feature-icon {
+      width: 72px;
+      height: 72px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      margin: 0 auto 24px;
+      transition: transform 0.3s ease;
+    }
+
+    .feature-card:hover .feature-icon {
+      transform: scale(1.1) rotate(5deg);
+    }
+
+    .feature-card h3 {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .feature-card p {
+      color: var(--gray-light);
+      font-size: 15px;
+    }
+
+    /* Courses Preview */
+    .courses-preview {
+      padding: 80px 40px;
+      background: rgba(0, 0, 0, 0.2);
+    }
+
+    .courses-scroll {
+      display: flex;
+      gap: 24px;
+      overflow-x: auto;
+      padding: 20px 0;
+      scroll-snap-type: x mandatory;
+    }
+
+    .courses-scroll::-webkit-scrollbar {
+      height: 6px;
+    }
+
+    .course-preview-card {
+      min-width: 320px;
+      scroll-snap-align: start;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .course-preview-image {
+      height: 180px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+      position: relative;
+    }
+
+    .course-preview-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      padding: 4px 12px;
+      background: rgba(0, 0, 0, 0.5);
+      border-radius: 100px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .course-preview-content {
+      padding: 24px;
+    }
+
+    .course-preview-content h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .course-preview-content p {
+      color: var(--gray-light);
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+
+    .course-preview-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .course-rating {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--warning);
+    }
+
+    .course-price {
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    /* Mentors Preview */
+    .mentors-preview {
+      padding: 80px 40px;
+    }
+
+    .mentors-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .mentor-preview-card {
+      padding: 32px;
+      text-align: center;
+    }
+
+    .mentor-avatar {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      margin: 0 auto 20px;
+      border: 4px solid var(--glass-border);
+      transition: transform 0.3s ease;
+    }
+
+    .mentor-preview-card:hover .mentor-avatar {
+      transform: scale(1.1);
+    }
+
+    .mentor-preview-card h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .mentor-specialty {
+      color: var(--primary);
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    .mentor-preview-card p {
+      color: var(--gray-light);
+      font-size: 14px;
+    }
+
+    /* Footer */
+    .footer {
+      padding: 60px 40px 30px;
+      background: rgba(0, 0, 0, 0.3);
+      border-top: 1px solid var(--glass-border);
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .footer-brand {
+      max-width: 300px;
+    }
+
+    .footer-brand .logo {
+      margin-bottom: 16px;
+    }
+
+    .footer-brand p {
+      color: var(--gray-light);
+      font-size: 14px;
+    }
+
+    .footer-links h4 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .footer-links ul {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 10px;
+    }
+
+    .footer-links a {
+      color: var(--gray-light);
+      text-decoration: none;
+      font-size: 14px;
+      transition: color 0.3s ease;
+    }
+
+    .footer-links a:hover {
+      color: white;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 30px;
+      border-top: 1px solid var(--glass-border);
+      color: var(--gray);
+      font-size: 14px;
+    }
+
+    /* ==================== AUTH PAGE ==================== */
+    .auth-page {
+      min-height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+      position: relative;
+    }
+
+    .auth-container {
+      width: 100%;
+      max-width: 440px;
+      position: relative;
+    }
+
+    .auth-card {
+      padding: 48px;
+    }
+
+    .auth-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .auth-header .logo {
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+
+    .auth-header h2 {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .auth-header p {
+      color: var(--gray-light);
+    }
+
+    .auth-toggle {
+      display: flex;
+      background: var(--glass-bg);
+      border-radius: 12px;
+      padding: 4px;
+      margin-bottom: 32px;
+    }
+
+    .auth-toggle button {
+      flex: 1;
+      padding: 12px;
+      background: none;
+      border: none;
+      border-radius: 10px;
+      color: var(--gray-light);
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .auth-toggle button.active {
+      background: var(--primary);
+      color: white;
+    }
+
+    .form-group {
+      margin-bottom: 24px;
+      position: relative;
+    }
+
+    .form-group label {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--gray-light);
+      font-size: 15px;
+      pointer-events: none;
+      transition: all 0.3s ease;
+      background: transparent;
+    }
+
+    .form-group input:focus + label,
+    .form-group input:not(:placeholder-shown) + label {
+      top: 0;
+      font-size: 12px;
+      background: var(--dark-light);
+      padding: 0 8px;
+      color: var(--primary);
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 16px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      color: white;
+      font-size: 15px;
+      transition: all 0.3s ease;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(91, 109, 205, 0.2);
+    }
+
+    .form-group input::placeholder {
+      color: transparent;
+    }
+
+    .form-error {
+      color: var(--danger);
+      font-size: 13px;
+      margin-top: 8px;
+      display: none;
+    }
+
+    .form-error.show {
+      display: block;
+      animation: slideUp 0.3s ease;
+    }
+
+    .auth-options {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      font-size: 14px;
+    }
+
+    .remember-me {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .remember-me input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+    }
+
+    .forgot-password {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .auth-form .btn-gradient {
+      width: 100%;
+      padding: 16px;
+      font-size: 16px;
+    }
+
+    .auth-divider {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 32px 0;
+      color: var(--gray);
+      font-size: 14px;
+    }
+
+    .auth-divider::before,
+    .auth-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--glass-border);
+    }
+
+    .social-login {
+      display: flex;
+      gap: 12px;
+    }
+
+    .social-btn {
+      flex: 1;
+      padding: 12px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      color: white;
+      font-size: 20px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .social-btn:hover {
+      background: rgba(255, 255, 255, 0.15);
+      transform: translateY(-2px);
+    }
+
+    /* ==================== DASHBOARD ==================== */
+    .dashboard-page {
+      display: flex;
+      min-height: 100%;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 280px;
+      background: rgba(26, 27, 58, 0.95);
+      backdrop-filter: blur(20px);
+      border-right: 1px solid var(--glass-border);
+      padding: 24px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      z-index: 100;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      overflow-y: auto;
+    }
+
+    .sidebar.collapsed {
+      width: 80px;
+    }
+
+    .sidebar.collapsed .sidebar-logo span,
+    .sidebar.collapsed .nav-text,
+    .sidebar.collapsed .user-info {
+      opacity: 0;
+      width: 0;
+      overflow: hidden;
+    }
+
+    .sidebar-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 0;
+      margin-bottom: 32px;
+    }
+
+    .sidebar-logo span {
+      font-size: 20px;
+      font-weight: 700;
+      transition: all 0.3s ease;
+    }
+
+    .collapse-btn {
+      position: absolute;
+      right: -14px;
+      top: 32px;
+      width: 28px;
+      height: 28px;
+      background: var(--primary);
+      border: none;
+      border-radius: 50%;
+      color: white;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+    }
+
+    .collapse-btn:hover {
+      transform: scale(1.1);
+    }
+
+    .sidebar-nav {
+      list-style: none;
+    }
+
+    .sidebar-nav li {
+      margin-bottom: 8px;
+    }
+
+    .sidebar-nav a {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      color: var(--gray-light);
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .sidebar-nav a::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 0;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      opacity: 0.2;
+      transition: width 0.3s ease;
+    }
+
+    .sidebar-nav a:hover,
+    .sidebar-nav a.active {
+      color: white;
+    }
+
+    .sidebar-nav a:hover::before,
+    .sidebar-nav a.active::before {
+      width: 100%;
+    }
+
+    .sidebar-nav a.active {
+      color: white;
+    }
+
+    .sidebar-nav a i {
+      width: 24px;
+      text-align: center;
+      font-size: 18px;
+    }
+
+    .nav-text {
+      transition: all 0.3s ease;
+    }
+
+    .sidebar-user {
+      position: absolute;
+      bottom: 24px;
+      left: 24px;
+      right: 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px;
+      background: var(--glass-bg);
+      border-radius: 16px;
+    }
+
+    .user-avatar-small {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+    }
+
+    .user-info {
+      flex: 1;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .user-info h4 {
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .user-info p {
+      font-size: 12px;
+      color: var(--gray-light);
+      white-space: nowrap;
+    }
+
+    /* Main Content */
+    .main-content {
+      flex: 1;
+      margin-left: 280px;
+      padding: 32px;
+      transition: margin-left 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .sidebar.collapsed + .main-content {
+      margin-left: 80px;
+    }
+
+    .content-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 32px;
+    }
+
+    .content-header h1 {
+      font-size: 28px;
+      font-weight: 700;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 20px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      min-width: 280px;
+    }
+
+    .search-box input {
+      flex: 1;
+      background: none;
+      border: none;
+      color: white;
+      font-size: 14px;
+    }
+
+    .search-box input:focus {
+      outline: none;
+    }
+
+    .search-box input::placeholder {
+      color: var(--gray);
+    }
+
+    .search-box i {
+      color: var(--gray);
+    }
+
+    /* Dashboard Content Sections */
+    .dashboard-section {
+      display: none;
+      animation: fadeIn 0.5s ease;
+    }
+
+    .dashboard-section.active {
+      display: block;
+    }
+
+    /* Home Dashboard */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    .stat-card {
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .stat-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+    }
+
+    .stat-icon.purple { background: rgba(91, 109, 205, 0.2); color: var(--primary); }
+    .stat-icon.cyan { background: rgba(78, 205, 196, 0.2); color: var(--accent); }
+    .stat-icon.green { background: rgba(107, 207, 127, 0.2); color: var(--success); }
+    .stat-icon.orange { background: rgba(247, 183, 49, 0.2); color: var(--warning); }
+
+    .stat-info h3 {
+      font-size: 28px;
+      font-weight: 700;
+    }
+
+    .stat-info p {
+      color: var(--gray-light);
+      font-size: 14px;
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 24px;
+    }
+
+    .progress-section {
+      padding: 24px;
+    }
+
+    .progress-section h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .progress-course {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px;
+      background: var(--glass-bg);
+      border-radius: 12px;
+      margin-bottom: 12px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .progress-course:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .progress-course-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    .progress-course-info {
+      flex: 1;
+    }
+
+    .progress-course-info h4 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .progress-bar {
+      height: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      border-radius: 10px;
+      transition: width 1s ease;
+    }
+
+    .progress-percentage {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .upcoming-section {
+      padding: 24px;
+    }
+
+    .upcoming-section h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .upcoming-item {
+      display: flex;
+      gap: 12px;
+      padding: 12px;
+      background: var(--glass-bg);
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+
+    .upcoming-date {
+      text-align: center;
+      padding: 8px 12px;
+      background: var(--primary);
+      border-radius: 10px;
+      min-width: 60px;
+    }
+
+    .upcoming-date .day {
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .upcoming-date .month {
+      font-size: 11px;
+      text-transform: uppercase;
+    }
+
+    .upcoming-info h4 {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .upcoming-info p {
+      font-size: 12px;
+      color: var(--gray-light);
+    }
+
+    /* Courses Grid */
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 24px;
+    }
+
+    .course-card {
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .course-image {
+      height: 180px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 56px;
+      position: relative;
+    }
+
+    .course-level {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      padding: 6px 14px;
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(10px);
+      border-radius: 100px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .course-enrolled-badge {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      padding: 6px 14px;
+      background: var(--success);
+      border-radius: 100px;
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .course-content {
+      padding: 24px;
+    }
+
+    .course-content h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .course-content p {
+      color: var(--gray-light);
+      font-size: 14px;
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    .course-meta {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 16px;
+      font-size: 13px;
+      color: var(--gray-light);
+    }
+
+    .course-meta span {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .course-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 16px;
+      border-top: 1px solid var(--glass-border);
+    }
+
+    .course-instructor {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .instructor-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .instructor-name {
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .course-price {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    /* Mentors Grid */
+    .mentors-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .mentor-card {
+      padding: 32px;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .mentor-card-avatar {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      margin: 0 auto 20px;
+      border: 4px solid var(--glass-border);
+      position: relative;
+    }
+
+    .mentor-status {
+      position: absolute;
+      bottom: 4px;
+      right: 4px;
+      width: 16px;
+      height: 16px;
+      background: var(--success);
+      border-radius: 50%;
+      border: 3px solid var(--dark);
+    }
+
+    .mentor-card h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .mentor-card .specialty {
+      color: var(--primary);
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    .mentor-card p {
+      color: var(--gray-light);
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+
+    .mentor-stats {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-bottom: 20px;
+    }
+
+    .mentor-stat {
+      text-align: center;
+    }
+
+    .mentor-stat .value {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .mentor-stat .label {
+      font-size: 12px;
+      color: var(--gray-light);
+    }
+
+    .mentor-rating {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      margin-bottom: 20px;
+      color: var(--warning);
+    }
+
+    .mentor-card .btn-gradient {
+      width: 100%;
+    }
+
+    /* Booking Section */
+    .booking-section {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .booking-card {
+      padding: 32px;
+    }
+
+    .booking-header {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 32px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .booking-mentor-avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+    }
+
+    .booking-mentor-info h3 {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .booking-mentor-info p {
+      color: var(--gray-light);
+    }
+
+    .time-slots-container h4 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .date-picker {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 24px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+    }
+
+    .date-option {
+      min-width: 72px;
+      padding: 16px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .date-option:hover,
+    .date-option.selected {
+      border-color: var(--primary);
+      background: rgba(91, 109, 205, 0.2);
+    }
+
+    .date-option .day-name {
+      font-size: 12px;
+      color: var(--gray-light);
+      margin-bottom: 4px;
+    }
+
+    .date-option .day-num {
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .time-slots {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+      gap: 12px;
+    }
+
+    .time-slot {
+      padding: 12px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 14px;
+    }
+
+    .time-slot:hover,
+    .time-slot.selected {
+      border-color: var(--primary);
+      background: rgba(91, 109, 205, 0.2);
+    }
+
+    .time-slot.disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .booking-summary {
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px solid var(--glass-border);
+    }
+
+    .booking-summary h4 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      font-size: 14px;
+    }
+
+    .summary-row .label {
+      color: var(--gray-light);
+    }
+
+    .summary-total {
+      font-size: 18px;
+      font-weight: 700;
+      padding-top: 12px;
+      border-top: 1px solid var(--glass-border);
+    }
+
+    .summary-total .value {
+      color: var(--accent);
+    }
+
+    /* Profile Section */
+    .profile-section {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .profile-card {
+      padding: 40px;
+      margin-bottom: 24px;
+    }
+
+    .profile-header {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    .profile-avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .profile-avatar:hover .avatar-overlay {
+      opacity: 1;
+    }
+
+    .avatar-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .profile-info h2 {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .profile-info p {
+      color: var(--gray-light);
+      margin-bottom: 12px;
+    }
+
+    .profile-stats {
+      display: flex;
+      gap: 32px;
+    }
+
+    .profile-stat {
+      text-align: center;
+    }
+
+    .profile-stat .value {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .profile-stat .label {
+      font-size: 13px;
+      color: var(--gray-light);
+    }
+
+    .profile-details {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .detail-item {
+      padding: 16px;
+      background: var(--glass-bg);
+      border-radius: 12px;
+    }
+
+    .detail-item .label {
+      font-size: 12px;
+      color: var(--gray-light);
+      margin-bottom: 4px;
+    }
+
+    .detail-item .value {
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    .enrolled-courses-section,
+    .booked-mentors-section {
+      padding: 32px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .enrolled-list,
+    .booked-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .enrolled-item,
+    .booked-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px;
+      background: var(--glass-bg);
+      border-radius: 12px;
+      transition: all 0.3s ease;
+    }
+
+    .enrolled-item:hover,
+    .booked-item:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .enrolled-icon,
+    .booked-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    .enrolled-info,
+    .booked-info {
+      flex: 1;
+    }
+
+    .enrolled-info h4,
+    .booked-info h4 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .enrolled-info p,
+    .booked-info p {
+      font-size: 13px;
+      color: var(--gray-light);
+    }
+
+    /* ==================== VIDEO LEARNING ==================== */
+    .video-learning-section {
+      display: none;
+      animation: fadeIn 0.5s ease;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .video-learning-section.active {
+      display: block;
+    }
+
+    .video-container {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%; /* 16:9 aspect ratio */
+      background: var(--dark-light);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .video-player {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .video-placeholder {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, var(--dark-light) 0%, var(--dark) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .video-play-btn {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: rgba(91, 109, 205, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 32px;
+      cursor: pointer;
+      margin-bottom: 16px;
+      transition: all 0.3s ease;
+    }
+
+    .video-play-btn:hover {
+      background: var(--primary);
+      transform: scale(1.1);
+    }
+
+    .video-title {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .video-duration {
+      color: var(--gray-light);
+      font-size: 14px;
+    }
+
+    .video-progress {
+      width: 100%;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 16px 0;
+    }
+
+    .video-progress-fill {
+      height: 100%;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      border-radius: 10px;
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .video-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+    }
+
+    .video-time {
+      color: var(--gray-light);
+      font-size: 14px;
+    }
+
+    .video-actions {
+      display: flex;
+      gap: 16px;
+    }
+
+    .video-action-btn {
+      background: none;
+      border: none;
+      color: var(--gray-light);
+      font-size: 18px;
+      cursor: pointer;
+      transition: color 0.3s ease;
+    }
+
+    .video-action-btn:hover {
+      color: white;
+    }
+
+    .video-action-btn.active {
+      color: var(--primary);
+    }
+
+    .chapters-container {
+      margin-top: 32px;
+    }
+
+    .chapters-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .chapters-header h3 {
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .chapters-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .chapter-item {
+      display: flex;
+      align-items: center;
+      padding: 16px;
+      background: var(--glass-bg);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .chapter-item:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .chapter-item.completed {
+      background: rgba(107, 207, 127, 0.1);
+      border: 1px solid rgba(107, 207, 127, 0.3);
+    }
+
+    .chapter-checkbox {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid var(--glass-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 16px;
+      transition: all 0.3s ease;
+    }
+
+    .chapter-item.completed .chapter-checkbox {
+      background: var(--success);
+      border-color: var(--success);
+    }
+
+    .chapter-item.completed .chapter-checkbox i {
+      color: white;
+      font-size: 12px;
+    }
+
+    .chapter-info {
+      flex: 1;
+    }
+
+    .chapter-info h4 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .chapter-info p {
+      font-size: 14px;
+      color: var(--gray-light);
+    }
+
+    .chapter-duration {
+      color: var(--gray-light);
+      font-size: 14px;
+    }
+
+    /* ==================== CERTIFICATE ==================== */
+    .certificate-container {
+      display: none;
+      padding: 32px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .certificate-container.active {
+      display: block;
+    }
+
+    .certificate {
+      background: linear-gradient(135deg, #F8F9FA 0%, #E9ECEF 100%);
+      color: var(--dark);
+      border-radius: 16px;
+      padding: 48px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .certificate::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 12px;
+      background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 50%, var(--accent) 100%);
+    }
+
+    .certificate-header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .certificate-logo {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      color: white;
+      margin: 0 auto 16px;
+    }
+
+    .certificate-title {
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--primary);
+    }
+
+    .certificate-subtitle {
+      font-size: 18px;
+      color: var(--gray);
+    }
+
+    .certificate-body {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .certificate-recipient {
+      font-size: 24px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--dark);
+    }
+
+    .certificate-text {
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--gray);
+      margin-bottom: 24px;
+    }
+
+    .certificate-course {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--dark-light);
+      margin-bottom: 8px;
+    }
+
+    .certificate-date {
+      font-size: 16px;
+      color: var(--gray);
+    }
+
+    .certificate-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-top: 48px;
+    }
+
+    .certificate-signature {
+      text-align: center;
+    }
+
+    .signature-line {
+      width: 200px;
+      height: 1px;
+      background: var(--gray);
+      margin-bottom: 8px;
+    }
+
+    .signature-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--dark);
+    }
+
+    .signature-title {
+      font-size: 12px;
+      color: var(--gray);
+    }
+
+    .certificate-id {
+      position: absolute;
+      bottom: 16px;
+      right: 16px;
+      font-size: 12px;
+      color: var(--gray-light);
+    }
+
+    .certificate-actions {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      margin-top: 32px;
+    }
+
+    /* ==================== MODALS ==================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+      padding: 20px;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal {
+      background: var(--dark-light);
+      border-radius: 24px;
+      width: 100%;
+      max-width: 560px;
+      max-height: 90%;
+      overflow-y: auto;
+      transform: scale(0.9) translateY(20px);
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .modal-overlay.active .modal {
+      transform: scale(1) translateY(0);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px;
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .modal-header h3 {
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .modal-close {
+      width: 36px;
+      height: 36px;
+      background: var(--glass-bg);
+      border: none;
+      border-radius: 50%;
+      color: white;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+    }
+
+    .modal-close:hover {
+      background: var(--danger);
+    }
+
+    .modal-body {
+      padding: 24px;
+    }
+
+    .modal-footer {
+      padding: 24px;
+      border-top: 1px solid var(--glass-border);
+      display: flex;
+      gap: 12px;
+      justify-content: flex-end;
+    }
+
+    /* Course Detail Modal */
+    .course-detail-image {
+      height: 200px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 64px;
+      border-radius: 16px;
+      margin-bottom: 24px;
+    }
+
+    .course-detail-title {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .course-detail-meta {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 16px;
+      font-size: 14px;
+      color: var(--gray-light);
+    }
+
+    .course-detail-meta span {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .course-detail-desc {
+      color: var(--gray-light);
+      margin-bottom: 24px;
+      line-height: 1.6;
+    }
+
+    .chapters-list {
+      margin-bottom: 24px;
+    }
+
+    .chapters-list h4 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .chapter-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      background: var(--glass-bg);
+      border-radius: 12px;
+      margin-bottom: 8px;
+    }
+
+    .chapter-number {
+      width: 32px;
+      height: 32px;
+      background: var(--primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .chapter-title {
+      flex: 1;
+      font-size: 14px;
+    }
+
+    .chapter-duration {
+      font-size: 12px;
+      color: var(--gray-light);
+    }
+
+    .course-detail-price {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px;
+      background: var(--glass-bg);
+      border-radius: 16px;
+    }
+
+    .price-label {
+      color: var(--gray-light);
+      font-size: 14px;
+    }
+
+    .price-value {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    /* Payment Modal */
+    .payment-options {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .payment-option {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 20px;
+      background: var(--glass-bg);
+      border: 2px solid var(--glass-border);
+      border-radius: 14px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .payment-option:hover,
+    .payment-option.selected {
+      border-color: var(--primary);
+      background: rgba(91, 109, 205, 0.1);
+    }
+
+    .payment-option-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+    }
+
+    .payment-option-icon.paypal { background: #003087; }
+    .payment-option-icon.gpay { background: #4285f4; }
+    .payment-option-icon.phonepe { background: #5f259f; }
+
+    .payment-option-info {
+      flex: 1;
+    }
+
+    .payment-option-info h4 {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .payment-option-info p {
+      font-size: 13px;
+      color: var(--gray-light);
+    }
+
+    .payment-option-check {
+      width: 24px;
+      height: 24px;
+      border: 2px solid var(--glass-border);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+    }
+
+    .payment-option.selected .payment-option-check {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .payment-summary {
+      padding: 20px;
+      background: var(--glass-bg);
+      border-radius: 14px;
+    }
+
+    .payment-summary h4 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .payment-item {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    .payment-item .label {
+      color: var(--gray-light);
+    }
+
+    .payment-total {
+      display: flex;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px solid var(--glass-border);
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .payment-total .value {
+      color: var(--accent);
+    }
+
+    /* Processing Animation */
+    .processing-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 3000;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .processing-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .processing-spinner {
+      width: 64px;
+      height: 64px;
+      border: 4px solid var(--glass-border);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-bottom: 24px;
+    }
+
+    .processing-text {
+      font-size: 18px;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    .processing-subtext {
+      color: var(--gray-light);
+      font-size: 14px;
+    }
+
+    /* Success Animation */
+    .success-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 3000;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .success-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .success-checkmark {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: var(--success);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+      animation: scaleIn 0.5s ease;
+    }
+
+    .success-checkmark i {
+      font-size: 48px;
+      animation: fadeIn 0.3s ease 0.3s forwards;
+      opacity: 0;
+    }
+
+    .success-text {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .success-subtext {
+      color: var(--gray-light);
+      margin-bottom: 32px;
+    }
+
+    /* Edit Profile Modal */
+    .edit-profile-form .form-group {
+      margin-bottom: 20px;
+    }
+
+    .edit-profile-form label {
+      position: static;
+      display: block;
+      margin-bottom: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--gray-light);
+      transform: none;
+    }
+
+    .edit-profile-form input {
+      width: 100%;
+      padding: 14px 16px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      color: white;
+      font-size: 15px;
+    }
+
+    .edit-profile-form input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    /* Mentor Detail Modal */
+    .mentor-detail-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .mentor-detail-avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+      margin: 0 auto 16px;
+      border: 4px solid var(--glass-border);
+    }
+
+    .mentor-detail-header h3 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .mentor-detail-header .specialty {
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+
+    .mentor-detail-stats {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      margin-bottom: 24px;
+    }
+
+    .mentor-detail-bio {
+      color: var(--gray-light);
+      line-height: 1.6;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    .mentor-expertise h4 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .expertise-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .expertise-tag {
+      padding: 6px 14px;
+      background: var(--glass-bg);
+      border-radius: 100px;
+      font-size: 13px;
+    }
+
+    /* Mobile Bottom Navigation */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(26, 27, 58, 0.95);
+      backdrop-filter: blur(20px);
+      border-top: 1px solid var(--glass-border);
+      padding: 12px 0;
+      z-index: 1000;
+    }
+
+    .mobile-nav ul {
+      display: flex;
+      justify-content: space-around;
+      list-style: none;
+    }
+
+    .mobile-nav a {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      color: var(--gray);
+      text-decoration: none;
+      font-size: 11px;
+      transition: color 0.3s ease;
+    }
+
+    .mobile-nav a i {
+      font-size: 20px;
+    }
+
+    .mobile-nav a.active {
+      color: var(--primary);
+    }
+
+    /* Skeleton Loader */
+    .skeleton {
+      background: linear-gradient(90deg, var(--glass-bg) 25%, rgba(255, 255, 255, 0.1) 50%, var(--glass-bg) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.5s infinite;
+      border-radius: 8px;
+    }
+
+    .skeleton-text {
+      height: 16px;
+      margin-bottom: 8px;
+    }
+
+    .skeleton-title {
+      height: 24px;
+      width: 60%;
+      margin-bottom: 12px;
+    }
+
+    .skeleton-card {
+      height: 200px;
+      border-radius: 16px;
+    }
+
+    /* Toast Notifications */
+    .toast-container {
+      position: fixed;
+      top: 100px;
+      right: 20px;
+      z-index: 4000;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .toast {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 20px;
+      background: var(--dark-light);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      transform: translateX(120%);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .toast.show {
+      transform: translateX(0);
+    }
+
+    .toast-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .toast-icon.success { background: var(--success); }
+    .toast-icon.error { background: var(--danger); }
+    .toast-icon.info { background: var(--primary); }
+
+    .toast-content h4 {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .toast-content p {
+      font-size: 12px;
+      color: var(--gray-light);
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    .empty-state i {
+      font-size: 64px;
+      color: var(--gray);
+      margin-bottom: 20px;
+    }
+
+    .empty-state h3 {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .empty-state p {
+      color: var(--gray-light);
+      margin-bottom: 24px;
+    }
+
+    /* ==================== RESPONSIVE ==================== */
+    @media (max-width: 1024px) {
+      .dashboard-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .profile-details {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .navbar {
+        padding: 12px 20px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .nav-actions .btn-gradient {
+        display: none;
+      }
+
+      .mobile-menu-btn {
+        display: block;
+      }
+
+      .hero {
+        padding: 60px 20px;
+      }
+
+      .hero-stats {
+        gap: 24px;
+        flex-wrap: wrap;
+      }
+
+      .features-section,
+      .courses-preview,
+      .mentors-preview {
+        padding: 60px 20px;
+      }
+
+      .sidebar {
+        transform: translateX(-100%);
+        width: 280px;
+      }
+
+      .sidebar.mobile-open {
+        transform: translateX(0);
+      }
+
+      .main-content {
+        margin-left: 0;
+        padding: 20px;
+        padding-bottom: 100px;
+      }
+
+      .mobile-nav {
+        display: block;
+      }
+
+      .content-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+      }
+
+      .search-box {
+        width: 100%;
+        min-width: unset;
+      }
+
+      .courses-grid,
+      .mentors-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .profile-header {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .profile-stats {
+        justify-content: center;
+      }
+
+      .booking-header {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .collapse-btn {
+        display: none;
+      }
+
+      .auth-card {
+        padding: 32px 24px;
+      }
+
+      .certificate {
+        padding: 24px;
+      }
+
+      .certificate-footer {
+        flex-direction: column;
+        gap: 24px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .stat-number {
+        font-size: 28px;
+      }
+
+      .stat-label {
+        font-size: 12px;
+      }
+
+      .hero-buttons {
+        flex-direction: column;
+      }
+
+      .hero-buttons .btn-gradient,
+      .hero-buttons .btn-secondary {
+        width: 100%;
+      }
+
+      .modal {
+        border-radius: 20px 20px 0 0;
+        max-height: 85%;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        max-width: none;
+        transform: translateY(100%);
+      }
+
+      .modal-overlay.active .modal {
+        transform: translateY(0);
+      }
+
+      .certificate-title {
+        font-size: 24px;
+      }
+
+      .certificate-recipient {
+        font-size: 20px;
+      }
+
+      .certificate-actions {
+        flex-direction: column;
+      }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body><!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div><!-- Processing Overlay -->
+  <div class="processing-overlay" id="processingOverlay">
+   <div class="processing-spinner"></div>
+   <div class="processing-text">
+    Processing Payment...
+   </div>
+   <div class="processing-subtext">
+    Please wait while we confirm your transaction
+   </div>
+  </div><!-- Success Overlay -->
+  <div class="success-overlay" id="successOverlay">
+   <div class="success-checkmark"><i class="fas fa-check"></i>
+   </div>
+   <div class="success-text" id="successText">
+    Payment Successful!
+   </div>
+   <div class="success-subtext" id="successSubtext">
+    You have been enrolled in the course
+   </div><button class="btn-gradient" onclick="closeSuccessOverlay()">Continue</button>
+  </div><!-- ==================== LANDING PAGE ==================== -->
+  <div class="landing-page" id="landingPage"><!-- Navbar -->
+   <nav class="navbar" id="navbar">
+    <div class="logo">
+     <div class="logo-icon">
+      <i class="fas fa-graduation-cap"></i>
+     </div><span>EduVerse</span>
+    </div>
+    <ul class="nav-links">
+     <li><a href="#features">Features</a></li>
+     <li><a href="#courses">Courses</a></li>
+     <li><a href="#mentors">Mentors</a></li>
+     <li><a href="#pricing">Pricing</a></li>
+    </ul>
+    <div class="nav-actions"><button class="btn-secondary" onclick="showAuth('login')">Login</button> <button class="btn-gradient" onclick="showAuth('signup')"> <i class="fas fa-rocket"></i> Get Started </button> <button class="mobile-menu-btn" onclick="toggleMobileMenu()"> <i class="fas fa-bars"></i> </button>
+    </div>
+   </nav><!-- Hero Section -->
+   <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-particles" id="heroParticles"></div>
+    <div class="hero-content">
+     <div class="hero-badge"><i class="fas fa-sparkles"></i> <span>Trusted by 50,000+ learners worldwide</span>
+     </div>
+     <h1 id="heroTitle">Unlock Your Potential with Expert-Led Learning</h1>
+     <p id="heroSubtitle">Master new skills with world-class instructors. From coding to design, business to creativity — transform your career with courses designed for real-world success.</p>
+     <div class="hero-buttons"><button class="btn-gradient" onclick="showAuth('signup')"> <i class="fas fa-play"></i> Start Learning Free </button> <button class="btn-secondary"> <i class="fas fa-play-circle"></i> Watch Demo </button>
+     </div>
+     <div class="hero-stats">
+      <div class="stat-item">
+       <div class="stat-number">
+        500+
+       </div>
+       <div class="stat-label">
+        Expert Courses
+       </div>
+      </div>
+      <div class="stat-item">
+       <div class="stat-number">
+        200+
+       </div>
+       <div class="stat-label">
+        Top Mentors
+       </div>
+      </div>
+      <div class="stat-item">
+       <div class="stat-number">
+        50K+
+       </div>
+       <div class="stat-label">
+        Active Learners
+       </div>
+      </div>
+      <div class="stat-item">
+       <div class="stat-number">
+        95%
+       </div>
+       <div class="stat-label">
+        Success Rate
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Features Section -->
+   <section class="features-section" id="features">
+    <div class="section-header"><span class="section-tag">Why Choose Us</span>
+     <h2>Learn Smarter, Not Harder</h2>
+     <p>Discover features designed to accelerate your learning journey</p>
+    </div>
+    <div class="features-grid">
+     <div class="feature-card glass-card">
+      <div class="feature-icon">
+       <i class="fas fa-laptop-code"></i>
+      </div>
+      <h3>Interactive Learning</h3>
+      <p>Engage with hands-on projects, quizzes, and real-world exercises that make learning stick.</p>
+     </div>
+     <div class="feature-card glass-card">
+      <div class="feature-icon">
+       <i class="fas fa-users"></i>
+      </div>
+      <h3>Expert Mentorship</h3>
+      <p>Get personalized guidance from industry professionals who've walked the path you're on.</p>
+     </div>
+     <div class="feature-card glass-card">
+      <div class="feature-icon">
+       <i class="fas fa-certificate"></i>
+      </div>
+      <h3>Certified Learning</h3>
+      <p>Earn recognized certificates that showcase your skills to employers worldwide.</p>
+     </div>
+     <div class="feature-card glass-card">
+      <div class="feature-icon">
+       <i class="fas fa-clock"></i>
+      </div>
+      <h3>Flexible Schedule</h3>
+      <p>Learn at your own pace with lifetime access to all course materials.</p>
+     </div>
+     <div class="feature-card glass-card">
+      <div class="feature-icon">
+       <i class="fas fa-comments"></i>
+      </div>
+      <h3>Community Support</h3>
+      <p>Join a thriving community of learners and get help whenever you need it.</p>
+     </div>
+     <div class="feature-card glass-card">
+      <div class="feature-icon">
+       <i class="fas fa-mobile-alt"></i>
+      </div>
+      <h3>Learn Anywhere</h3>
+      <p>Access courses on any device — desktop, tablet, or mobile — wherever you are.</p>
+     </div>
+    </div>
+   </section><!-- Courses Preview -->
+   <section class="courses-preview" id="courses">
+    <div class="section-header"><span class="section-tag">Popular Courses</span>
+     <h2>Start Your Journey Today</h2>
+     <p>Explore our most popular courses loved by thousands of students</p>
+    </div>
+    <div class="courses-scroll" id="coursesScroll"></div>
+   </section><!-- Mentors Preview -->
+   <section class="mentors-preview" id="mentors">
+    <div class="section-header"><span class="section-tag">Meet Our Experts</span>
+     <h2>Learn from the Best</h2>
+     <p>Our mentors are industry leaders with years of real-world experience</p>
+    </div>
+    <div class="mentors-grid" id="mentorsGridPreview"></div>
+   </section><!-- Footer -->
+   <footer class="footer">
+    <div class="footer-content">
+     <div class="footer-brand">
+      <div class="logo">
+       <div class="logo-icon">
+        <i class="fas fa-graduation-cap"></i>
+       </div><span>EduVerse</span>
+      </div>
+      <p>Empowering millions of learners worldwide with cutting-edge education and expert mentorship.</p>
+     </div>
+     <div class="footer-links">
+      <h4>Platform</h4>
+      <ul>
+       <li><a href="#">Browse Courses</a></li>
+       <li><a href="#">Find Mentors</a></li>
+       <li><a href="#">Pricing</a></li>
+       <li><a href="#">Enterprise</a></li>
+      </ul>
+     </div>
+     <div class="footer-links">
+      <h4>Company</h4>
+      <ul>
+       <li><a href="#">About Us</a></li>
+       <li><a href="#">Careers</a></li>
+       <li><a href="#">Blog</a></li>
+       <li><a href="#">Press</a></li>
+      </ul>
+     </div>
+     <div class="footer-links">
+      <h4>Support</h4>
+      <ul>
+       <li><a href="#">Help Center</a></li>
+       <li><a href="#">Contact Us</a></li>
+       <li><a href="#">Privacy Policy</a></li>
+       <li><a href="#">Terms of Service</a></li>
+      </ul>
+     </div>
+    </div>
+    <div class="footer-bottom">
+     <p>© 2024 EduVerse. All rights reserved. Made with ❤️ for learners.</p>
+    </div>
+   </footer>
+  </div><!-- ==================== AUTH PAGE ==================== -->
+  <div class="auth-page hidden" id="authPage">
+   <div class="auth-container">
+    <div class="auth-card glass-card">
+     <div class="auth-header">
+      <div class="logo" onclick="showLanding()">
+       <div class="logo-icon">
+        <i class="fas fa-graduation-cap"></i>
+       </div><span>EduVerse</span>
+      </div>
+      <h2 id="authTitle">Welcome Back</h2>
+      <p id="authSubtitle">Sign in to continue your learning journey</p>
+     </div>
+     <div class="auth-toggle"><button id="loginTab" class="active" onclick="switchAuthTab('login')">Login</button> <button id="signupTab" onclick="switchAuthTab('signup')">Sign Up</button>
+     </div>
+     <form class="auth-form" id="authForm" onsubmit="handleAuth(event)">
+      <div class="form-group hidden" id="nameGroup"><input type="text" id="authName" placeholder="Full Name"> <label for="authName">Full Name</label>
+       <div class="form-error" id="nameError">
+        Please enter your name
+       </div>
+      </div>
+      <div class="form-group"><input type="email" id="authEmail" placeholder="Email Address" required> <label for="authEmail">Email Address</label>
+       <div class="form-error" id="emailError">
+        Please enter a valid email
+       </div>
+      </div>
+      <div class="form-group"><input type="password" id="authPassword" placeholder="Password" required> <label for="authPassword">Password</label>
+       <div class="form-error" id="passwordError">
+        Password must be at least 6 characters
+       </div>
+      </div>
+      <div class="form-group hidden" id="confirmGroup"><input type="password" id="authConfirm" placeholder="Confirm Password"> <label for="authConfirm">Confirm Password</label>
+       <div class="form-error" id="confirmError">
+        Passwords do not match
+       </div>
+      </div>
+      <div class="auth-options" id="authOptions"><label class="remember-me"> <input type="checkbox" checked> Remember me </label> <a href="#" class="forgot-password">Forgot password?</a>
+      </div><button type="submit" class="btn-gradient" id="authButton"> <span>Sign In</span> <i class="fas fa-arrow-right"></i> </button>
+     </form>
+     <div class="auth-divider">
+      or continue with
+     </div>
+     <div class="social-login"><button class="social-btn"><i class="fab fa-google"></i></button> <button class="social-btn"><i class="fab fa-apple"></i></button> <button class="social-btn"><i class="fab fa-github"></i></button>
+     </div>
+    </div>
+   </div>
+  </div><!-- ==================== DASHBOARD ==================== -->
+  <div class="dashboard-page hidden" id="dashboardPage"><!-- Sidebar -->
+   <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+     <div class="logo-icon">
+      <i class="fas fa-graduation-cap"></i>
+     </div><span>EduVerse</span>
+    </div><button class="collapse-btn" onclick="toggleSidebar()"> <i class="fas fa-chevron-left" id="collapseIcon"></i> </button>
+    <ul class="sidebar-nav">
+     <li><a href="#" class="active" data-section="home" onclick="switchSection('home', this)"><i class="fas fa-home"></i><span class="nav-text">Home</span></a></li>
+     <li><a href="#" data-section="courses" onclick="switchSection('courses', this)"><i class="fas fa-book"></i><span class="nav-text">Courses</span></a></li>
+     <li><a href="#" data-section="mentors" onclick="switchSection('mentors', this)"><i class="fas fa-chalkboard-teacher"></i><span class="nav-text">Mentors</span></a></li>
+     <li><a href="#" data-section="booking" onclick="switchSection('booking', this)"><i class="fas fa-calendar-check"></i><span class="nav-text">Tutor Booking</span></a></li>
+     <li><a href="#" data-section="profile" onclick="switchSection('profile', this)"><i class="fas fa-user"></i><span class="nav-text">Profile</span></a></li>
+     <li><a href="#" onclick="handleLogout()"><i class="fas fa-sign-out-alt"></i><span class="nav-text">Logout</span></a></li>
+    </ul>
+    <div class="sidebar-user">
+     <div class="user-avatar-small" id="sidebarAvatar">
+      JD
+     </div>
+     <div class="user-info">
+      <h4 id="sidebarName">John Doe</h4>
+      <p>Premium Member</p>
+     </div>
+    </div>
+   </aside><!-- Main Content -->
+   <main class="main-content"><!-- Home Section -->
+    <section class="dashboard-section active" id="homeSection">
+     <div class="content-header">
+      <h1>Welcome back, <span id="welcomeName">John</span>! 👋</h1>
+      <div class="header-actions">
+       <div class="search-box"><i class="fas fa-search"></i> <input type="text" placeholder="Search courses, mentors...">
+       </div>
+      </div>
+     </div>
+     <div class="stats-grid">
+      <div class="stat-card glass-card">
+       <div class="stat-icon purple">
+        <i class="fas fa-book-open"></i>
+       </div>
+       <div class="stat-info">
+        <h3 id="enrolledCount">0</h3>
+        <p>Courses Enrolled</p>
+       </div>
+      </div>
+      <div class="stat-card glass-card">
+       <div class="stat-icon cyan">
+        <i class="fas fa-clock"></i>
+       </div>
+       <div class="stat-info">
+        <h3>24h</h3>
+        <p>Learning Hours</p>
+       </div>
+      </div>
+      <div class="stat-card glass-card">
+       <div class="stat-icon green">
+        <i class="fas fa-certificate"></i>
+       </div>
+       <div class="stat-info">
+        <h3 id="certificatesCount">0</h3>
+        <p>Certificates</p>
+       </div>
+      </div>
+      <div class="stat-card glass-card">
+       <div class="stat-icon orange">
+        <i class="fas fa-calendar"></i>
+       </div>
+       <div class="stat-info">
+        <h3 id="bookingsCount">0</h3>
+        <p>Mentor Sessions</p>
+       </div>
+      </div>
+     </div>
+     <div class="dashboard-grid">
+      <div class="progress-section glass-card">
+       <h3>Continue Learning</h3>
+       <div id="progressCourses">
+        <div class="empty-state"><i class="fas fa-book-reader"></i>
+         <h3>No courses yet</h3>
+         <p>Enroll in a course to start learning</p><button class="btn-gradient" onclick="switchSection('courses', document.querySelector('[data-section=courses]'))">Browse Courses</button>
+        </div>
+       </div>
+      </div>
+      <div class="upcoming-section glass-card">
+       <h3>Upcoming Sessions</h3>
+       <div id="upcomingSessions">
+        <div class="empty-state"><i class="fas fa-calendar-alt"></i>
+         <h3>No sessions</h3>
+         <p>Book a mentor session</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- Courses Section -->
+    <section class="dashboard-section" id="coursesSection">
+     <div class="content-header">
+      <h1>Explore Courses</h1>
+      <div class="header-actions">
+       <div class="search-box"><i class="fas fa-search"></i> <input type="text" placeholder="Search courses..." oninput="filterCourses(this.value)">
+       </div>
+      </div>
+     </div>
+     <div class="courses-grid" id="coursesGrid"></div>
+    </section><!-- Mentors Section -->
+    <section class="dashboard-section" id="mentorsSection">
+     <div class="content-header">
+      <h1>Find Mentors</h1>
+      <div class="header-actions">
+       <div class="search-box"><i class="fas fa-search"></i> <input type="text" placeholder="Search mentors..." oninput="filterMentors(this.value)">
+       </div>
+      </div>
+     </div>
+     <div class="mentors-grid" id="mentorsGrid"></div>
+    </section><!-- Booking Section -->
+    <section class="dashboard-section" id="bookingSection">
+     <div class="content-header">
+      <h1>Tutor Booking</h1>
+     </div>
+     <div class="booking-section" id="bookingContainer">
+      <div class="empty-state glass-card"><i class="fas fa-calendar-check"></i>
+       <h3>Select a Mentor</h3>
+       <p>Choose a mentor from the Mentors page to book a session</p><button class="btn-gradient" onclick="switchSection('mentors', document.querySelector('[data-section=mentors]'))">Browse Mentors</button>
+      </div>
+     </div>
+    </section><!-- Profile Section -->
+    <section class="dashboard-section" id="profileSection">
+     <div class="content-header">
+      <h1>My Profile</h1>
+     </div>
+     <div class="profile-section">
+      <div class="profile-card glass-card">
+       <div class="profile-header">
+        <div class="profile-avatar" onclick="openEditProfile()"><span id="profileAvatar">JD</span>
+         <div class="avatar-overlay"><i class="fas fa-camera"></i>
+         </div>
+        </div>
+        <div class="profile-info">
+         <h2 id="profileName">John Doe</h2>
+         <p id="profileEmail">john@example.com</p>
+         <div class="profile-stats">
+          <div class="profile-stat">
+           <div class="value" id="profileCourses">
+            0
+           </div>
+           <div class="label">
+            Courses
+           </div>
+          </div>
+          <div class="profile-stat">
+           <div class="value" id="profileHours">
+            24
+           </div>
+           <div class="label">
+            Hours
+           </div>
+          </div>
+          <div class="profile-stat">
+           <div class="value" id="profileCerts">
+            0
+           </div>
+           <div class="label">
+            Certificates
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+       <div class="profile-details">
+        <div class="detail-item">
+         <div class="label">
+          Member Since
+         </div>
+         <div class="value" id="memberSince">
+          January 2024
+         </div>
+        </div>
+        <div class="detail-item">
+         <div class="label">
+          Subscription
+         </div>
+         <div class="value">
+          Premium Plan
+         </div>
+        </div>
+        <div class="detail-item">
+         <div class="label">
+          Location
+         </div>
+         <div class="value" id="profileLocation">
+          San Francisco, CA
+         </div>
+        </div>
+        <div class="detail-item">
+         <div class="label">
+          Phone
+         </div>
+         <div class="value" id="profilePhone">
+          +1 234 567 8900
+         </div>
+        </div>
+       </div><button class="btn-gradient" style="margin-top: 24px; width: 100%;" onclick="openEditProfile()"> <i class="fas fa-edit"></i> Edit Profile </button>
+      </div>
+      <div class="enrolled-courses-section glass-card">
+       <h3 class="section-title">Enrolled Courses</h3>
+       <div class="enrolled-list" id="enrolledList">
+        <div class="empty-state">
+         <p>No courses enrolled yet</p>
+        </div>
+       </div>
+      </div>
+      <div class="booked-mentors-section glass-card">
+       <h3 class="section-title">Booked Sessions</h3>
+       <div class="booked-list" id="bookedList">
+        <div class="empty-state">
+         <p>No sessions booked yet</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- Video Learning Section -->
+    <section class="video-learning-section" id="videoLearningSection">
+     <div class="content-header">
+      <button class="btn-secondary" onclick="switchSection('home', document.querySelector('[data-section=home]'))"><i class="fas fa-arrow-left"></i> Back to Dashboard</button>
+      <h1 id="videoCourseTitle">Course Title</h1>
+     </div>
+     <div class="video-container">
+      <div class="video-player">
+       <div class="video-placeholder">
+        <div class="video-play-btn" id="videoPlayBtn" onclick="playVideo()"><i class="fas fa-play"></i></div>
+        <div class="video-title" id="videoTitle">Chapter 1: Introduction</div>
+        <div class="video-duration" id="videoDuration">Duration: 15:30</div>
+       </div>
+       <div class="video-progress">
+        <div class="video-progress-fill" id="videoProgressFill"></div>
+       </div>
+       <div class="video-controls">
+        <div class="video-time">
+         <span id="currentTime">00:00</span> / <span id="totalTime">15:30</span>
+        </div>
+        <div class="video-actions">
+          <button class="video-action-btn" id="playPauseBtn" onclick="togglePlayPause()"><i class="fas fa-play"></i></button>
+          <button class="video-action-btn" onclick="markAsWatched()"><i class="fas fa-check"></i></button>
+          <button class="video-action-btn" onclick="nextVideo()"><i class="fas fa-forward"></i></button>
+         </div>
+       </div>
+      </div>
+     </div>
+     <div class="chapters-container">
+      <div class="chapters-header">
+       <h3>Course Content</h3>
+       <div class="progress-percentage" id="courseProgressPercentage">0% Complete</div>
+      </div>
+      <div class="chapters-list" id="videoChaptersList"></div>
+     </div>
+    </section><!-- Certificate Section -->
+    <section class="certificate-container" id="certificateSection">
+     <div class="content-header">
+      <button class="btn-secondary" onclick="switchSection('profile', document.querySelector('[data-section=profile]'))"><i class="fas fa-arrow-left"></i> Back to Profile</button>
+      <h1>Your Certificate</h1>
+     </div>
+     <div class="certificate" id="certificateElement">
+      <div class="certificate-header">
+       <div class="certificate-logo">
+        <i class="fas fa-graduation-cap"></i>
+       </div>
+       <h2 class="certificate-title">Certificate of Completion</h2>
+       <p class="certificate-subtitle">This is to certify that</p>
+      </div>
+      <div class="certificate-body">
+       <h3 class="certificate-recipient" id="certificateRecipient">John Doe</h3>
+       <p class="certificate-text">has successfully completed the course</p>
+       <h4 class="certificate-course" id="certificateCourse">Course Title</h4>
+       <p class="certificate-date" id="certificateDate">Completed on January 1, 2024</p>
+      </div>
+      <div class="certificate-footer">
+       <div class="certificate-signature">
+        <div class="signature-line"></div>
+        <p class="signature-name">Dr. Emily Watson</p>
+        <p class="signature-title">Director of Education</p>
+       </div>
+       <div class="certificate-signature">
+        <div class="signature-line"></div>
+        <p class="signature-name">EduVerse</p>
+        <p class="signature-title">Learning Platform</p>
+       </div>
+      </div>
+      <div class="certificate-id" id="certificateId">Certificate ID: EDU-2024-XXXXX</div>
+     </div>
+     <div class="certificate-actions">
+      <button class="btn-gradient" onclick="downloadCertificate()"><i class="fas fa-download"></i> Download Certificate</button>
+      <button class="btn-secondary" onclick="shareCertificate()"><i class="fas fa-share"></i> Share</button>
+     </div>
+    </section>
+   </main><!-- Mobile Bottom Navigation -->
+   <nav class="mobile-nav">
+    <ul>
+     <li><a href="#" class="active" data-section="home" onclick="switchSection('home', this)"><i class="fas fa-home"></i><span>Home</span></a></li>
+     <li><a href="#" data-section="courses" onclick="switchSection('courses', this)"><i class="fas fa-book"></i><span>Courses</span></a></li>
+     <li><a href="#" data-section="mentors" onclick="switchSection('mentors', this)"><i class="fas fa-users"></i><span>Mentors</span></a></li>
+     <li><a href="#" data-section="booking" onclick="switchSection('booking', this)"><i class="fas fa-calendar"></i><span>Book</span></a></li>
+     <li><a href="#" data-section="profile" onclick="switchSection('profile', this)"><i class="fas fa-user"></i><span>Profile</span></a></li>
+    </ul>
+   </nav>
+  </div><!-- ==================== MODALS ==================== --> <!-- Course Detail Modal -->
+  <div class="modal-overlay" id="courseModal">
+   <div class="modal">
+    <div class="modal-header">
+     <h3>Course Details</h3><button class="modal-close" onclick="closeModal('courseModal')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body" id="courseModalBody"></div>
+    <div class="modal-footer"><button class="btn-secondary" onclick="closeModal('courseModal')">Close</button> <button class="btn-gradient" id="enrollButton" onclick="openPaymentModal('course')"> <i class="fas fa-shopping-cart"></i> Enroll Now </button>
+    </div>
+   </div>
+  </div><!-- Mentor Detail Modal -->
+  <div class="modal-overlay" id="mentorModal">
+   <div class="modal">
+    <div class="modal-header">
+     <h3>Mentor Profile</h3><button class="modal-close" onclick="closeModal('mentorModal')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body" id="mentorModalBody"></div>
+    <div class="modal-footer"><button class="btn-secondary" onclick="closeModal('mentorModal')">Close</button> <button class="btn-gradient" onclick="bookMentor()"> <i class="fas fa-calendar-check"></i> Book Session </button>
+    </div>
+   </div>
+  </div><!-- Payment Modal -->
+  <div class="modal-overlay" id="paymentModal">
+   <div class="modal">
+    <div class="modal-header">
+     <h3>Payment</h3><button class="modal-close" onclick="closeModal('paymentModal')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+     <div class="payment-options">
+      <div class="payment-option selected" onclick="selectPayment(this, 'paypal')">
+       <div class="payment-option-icon paypal">
+        <i class="fab fa-paypal"></i>
+       </div>
+       <div class="payment-option-info">
+        <h4>PayPal</h4>
+        <p>Pay with your PayPal account</p>
+       </div>
+       <div class="payment-option-check">
+        <i class="fas fa-check"></i>
+       </div>
+      </div>
+      <div class="payment-option" onclick="selectPayment(this, 'gpay')">
+       <div class="payment-option-icon gpay">
+        <i class="fab fa-google"></i>
+       </div>
+       <div class="payment-option-info">
+        <h4>Google Pay</h4>
+        <p>Fast &amp; secure payment</p>
+       </div>
+       <div class="payment-option-check">
+        <i class="fas fa-check"></i>
+       </div>
+      </div>
+      <div class="payment-option" onclick="selectPayment(this, 'phonepe')">
+       <div class="payment-option-icon phonepe">
+        <i class="fas fa-mobile-alt"></i>
+       </div>
+       <div class="payment-option-info">
+        <h4>PhonePe</h4>
+        <p>UPI payment method</p>
+       </div>
+       <div class="payment-option-check">
+        <i class="fas fa-check"></i>
+       </div>
+      </div>
+     </div>
+     <div class="payment-summary">
+      <h4>Order Summary</h4>
+      <div class="payment-item"><span class="label" id="paymentItemName">Course Name</span> <span id="paymentItemPrice">$99</span>
+      </div>
+      <div class="payment-item"><span class="label">Tax</span> <span>$0</span>
+      </div>
+      <div class="payment-total"><span>Total</span> <span class="value" id="paymentTotal">$99</span>
+      </div>
+     </div>
+    </div>
+    <div class="modal-footer"><button class="btn-secondary" onclick="closeModal('paymentModal')">Cancel</button> <button class="btn-gradient" onclick="processPayment()"> <i class="fas fa-lock"></i> Pay Now </button>
+    </div>
+   </div>
+  </div><!-- Edit Profile Modal -->
+  <div class="modal-overlay" id="editProfileModal">
+   <div class="modal">
+    <div class="modal-header">
+     <h3>Edit Profile</h3><button class="modal-close" onclick="closeModal('editProfileModal')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+     <form class="edit-profile-form" id="editProfileForm" onsubmit="saveProfile(event)">
+      <div class="form-group"><label>Full Name</label> <input type="text" id="editName" required>
+      </div>
+      <div class="form-group"><label>Email</label> <input type="email" id="editEmail" required>
+      </div>
+      <div class="form-group"><label>Phone</label> <input type="tel" id="editPhone">
+      </div>
+      <div class="form-group"><label>Location</label> <input type="text" id="editLocation">
+      </div>
+     </form>
+    </div>
+    <div class="modal-footer"><button class="btn-secondary" onclick="closeModal('editProfileModal')">Cancel</button> <button class="btn-gradient" onclick="saveProfile(event)"> <i class="fas fa-save"></i> Save Changes </button>
+    </div>
+   </div>
+  </div><!-- Time Slot Modal -->
+  <div class="modal-overlay" id="timeSlotModal">
+   <div class="modal">
+    <div class="modal-header">
+     <h3>Select Time Slot</h3><button class="modal-close" onclick="closeModal('timeSlotModal')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+     <div class="time-slots-container">
+      <h4>Select Date</h4>
+      <div class="date-picker" id="datePicker"></div>
+      <h4 style="margin-top: 24px;">Available Times</h4>
+      <div class="time-slots" id="timeSlots"></div>
+     </div>
+     <div class="booking-summary" style="margin-top: 24px;">
+      <h4>Booking Summary</h4>
+      <div class="summary-row"><span class="label">Mentor</span> <span id="summaryMentor">-</span>
+      </div>
+      <div class="summary-row"><span class="label">Date</span> <span id="summaryDate">-</span>
+      </div>
+      <div class="summary-row"><span class="label">Time</span> <span id="summaryTime">-</span>
+      </div>
+      <div class="summary-row summary-total"><span class="label">Session Fee</span> <span class="value" id="summaryPrice">$50</span>
+      </div>
+     </div>
+    </div>
+    <div class="modal-footer"><button class="btn-secondary" onclick="closeModal('timeSlotModal')">Cancel</button> <button class="btn-gradient" id="confirmBookingBtn" onclick="openPaymentModal('booking')" disabled> <i class="fas fa-check"></i> Confirm &amp; Pay </button>
+    </div>
+   </div>
+  </div>
+  <script>
+    // ==================== DATA ====================
+    const coursesData = [
+      { id: 1, title: "Complete Web Development Bootcamp", desc: "Master HTML, CSS, JavaScript, React, Node.js and more. Build real-world projects.", icon: "💻", level: "Beginner", duration: "48h", lessons: 156, rating: 4.9, reviews: 2340, price: 99, instructor: "Sarah Chen", chapters: ["HTML Fundamentals", "CSS Mastery", "JavaScript Basics", "React Development", "Node.js Backend", "Final Project"] },
+      { id: 2, title: "Advanced Machine Learning & AI", desc: "Deep dive into neural networks, NLP, computer vision and modern AI techniques.", icon: "🤖", level: "Advanced", duration: "64h", lessons: 198, rating: 4.8, reviews: 1856, price: 149, instructor: "Dr. Alex Rivera", chapters: ["ML Foundations", "Neural Networks", "Deep Learning", "NLP & Transformers", "Computer Vision", "AI Projects"] },
+      { id: 3, title: "UI/UX Design Masterclass", desc: "Learn design thinking, Figma, prototyping and create stunning user experiences.", icon: "🎨", level: "Intermediate", duration: "36h", lessons: 124, rating: 4.9, reviews: 1654, price: 79, instructor: "Emily Watson", chapters: ["Design Thinking", "Figma Basics", "Advanced Figma", "Prototyping", "User Research", "Portfolio Project"] },
+      { id: 4, title: "iOS App Development with Swift", desc: "Build beautiful iOS apps from scratch using Swift and SwiftUI framework.", icon: "📱", level: "Intermediate", duration: "52h", lessons: 167, rating: 4.7, reviews: 1234, price: 119, instructor: "Mike Johnson", chapters: ["Swift Basics", "SwiftUI Intro", "App Architecture", "Data & Storage", "Publishing Apps", "Advanced Topics"] },
+      { id: 5, title: "Data Science & Analytics", desc: "Master Python, statistics, visualization and become a data-driven decision maker.", icon: "📊", level: "Beginner", duration: "44h", lessons: 142, rating: 4.8, reviews: 1987, price: 89, instructor: "Lisa Park", chapters: ["Python for Data", "Statistics", "Data Cleaning", "Visualization", "Machine Learning", "Real Projects"] },
+      { id: 6, title: "Blockchain & Web3 Development", desc: "Build decentralized apps, smart contracts and understand blockchain technology.", icon: "⛓️", level: "Advanced", duration: "40h", lessons: 98, rating: 4.6, reviews: 876, price: 129, instructor: "James Wilson", chapters: ["Blockchain Basics", "Ethereum", "Solidity", "Smart Contracts", "DApps", "Web3 Integration"] }
+    ];
+
+    const mentorsData = [
+      { id: 1, name: "Sarah Chen", specialty: "Web Development", bio: "Senior Software Engineer at Google with 10+ years of experience. Passionate about teaching and helping developers grow.", rating: 4.9, reviews: 456, students: 12000, sessions: 890, rate: 75, expertise: ["JavaScript", "React", "Node.js", "TypeScript", "System Design"] },
+      { id: 2, name: "Dr. Alex Rivera", specialty: "AI & Machine Learning", bio: "PhD in Computer Science from MIT. Former AI Research Lead at OpenAI. Expert in deep learning and NLP.", rating: 4.8, reviews: 342, students: 8500, sessions: 560, rate: 100, expertise: ["Python", "TensorFlow", "PyTorch", "NLP", "Computer Vision"] },
+      { id: 3, name: "Emily Watson", specialty: "UI/UX Design", bio: "Design Director with experience at Apple and Airbnb. Created products used by millions worldwide.", rating: 4.9, reviews: 523, students: 15000, sessions: 1200, rate: 65, expertise: ["Figma", "Sketch", "Prototyping", "User Research", "Design Systems"] },
+      { id: 4, name: "Mike Johnson", specialty: "Mobile Development", bio: "Lead iOS Developer at Spotify. Building apps for 8+ years. Speaker at WWDC and tech conferences.", rating: 4.7, reviews: 289, students: 6800, sessions: 450, rate: 80, expertise: ["Swift", "SwiftUI", "Kotlin", "Flutter", "App Architecture"] },
+      { id: 5, name: "Lisa Park", specialty: "Data Science", bio: "Chief Data Scientist at Netflix. Expert in analytics, ML, and data-driven decision making.", rating: 4.8, reviews: 398, students: 9200, sessions: 670, rate: 90, expertise: ["Python", "SQL", "Tableau", "Statistics", "Machine Learning"] },
+      { id: 6, name: "James Wilson", specialty: "Blockchain", bio: "CTO of a leading Web3 startup. Early Bitcoin adopter and smart contract expert.", rating: 4.6, reviews: 187, students: 4500, sessions: 320, rate: 85, expertise: ["Solidity", "Ethereum", "Web3.js", "DeFi", "NFTs"] }
+    ];
+
+    // ==================== STATE ====================
+    let currentUser = null;
+    let enrolledCourses = [];
+    let bookedMentors = [];
+    let completedCourses = [];
+    let certificates = [];
+    let selectedCourse = null;
+    let selectedMentor = null;
+    let selectedDate = null;
+    let selectedTime = null;
+    let paymentType = null;
+    let selectedPaymentMethod = 'paypal';
+    let currentChapter = 0;
+    let isVideoPlaying = false;
+    let videoProgress = 0;
+    let watchedChapters = [];
+
+    // ==================== CONFIG ====================
+    const defaultConfig = {
+      hero_title: "Unlock Your Potential with Expert-Led Learning",
+      hero_subtitle: "Master new skills with world-class instructors. From coding to design, business to creativity — transform your career with courses designed for real-world success.",
+      primary_color: "#5B6DCD",
+      secondary_color: "#7C5CFC",
+      accent_color: "#4ECDC4"
+    };
+
+    let config = { ...defaultConfig };
+
+    // ==================== SDK INITIALIZATION ====================
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (newConfig) => {
+          config = { ...defaultConfig, ...newConfig };
+          applyConfig();
+        },
+        mapToCapabilities: (cfg) => ({
+          recolorables: [],
+          borderables: [],
+          fontEditable: undefined,
+          fontSizeable: undefined
+        }),
+        mapToEditPanelValues: (cfg) => new Map([
+          ["hero_title", cfg.hero_title || defaultConfig.hero_title],
+          ["hero_subtitle", cfg.hero_subtitle || defaultConfig.hero_subtitle]
+        ])
+      });
+    }
+
+    function applyConfig() {
+      const heroTitle = document.getElementById('heroTitle');
+      const heroSubtitle = document.getElementById('heroSubtitle');
+      if (heroTitle) heroTitle.textContent = config.hero_title || defaultConfig.hero_title;
+      if (heroSubtitle) heroSubtitle.textContent = config.hero_subtitle || defaultConfig.hero_subtitle;
+    }
+
+    // ==================== INITIALIZATION ====================
+    document.addEventListener('DOMContentLoaded', () => {
+      initParticles();
+      loadUserData();
+      renderCoursesPreviews();
+      renderMentorsPreviews();
+      initScrollEffects();
+      applyConfig();
+    });
+
+    function initParticles() {
+      const container = document.getElementById('heroParticles');
+      for (let i = 0; i < 30; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.top = Math.random() * 100 + '%';
+        particle.style.animationDelay = Math.random() * 6 + 's';
+        particle.style.animationDuration = (4 + Math.random() * 4) + 's';
+        container.appendChild(particle);
+      }
+    }
+
+    function initScrollEffects() {
+      window.addEventListener('scroll', () => {
+        const navbar = document.getElementById('navbar');
+        if (window.scrollY > 50) {
+          navbar.classList.add('scrolled');
+        } else {
+          navbar.classList.remove('scrolled');
+        }
+      });
+
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('slide-up');
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll('.feature-card, .course-preview-card, .mentor-preview-card').forEach(el => {
+        observer.observe(el);
+      });
+    }
+
+    function loadUserData() {
+      const savedUser = localStorage.getItem('eduverse_user');
+      const savedEnrolled = localStorage.getItem('eduverse_enrolled');
+      const savedBooked = localStorage.getItem('eduverse_booked');
+      const savedCompleted = localStorage.getItem('eduverse_completed');
+      const savedCertificates = localStorage.getItem('eduverse_certificates');
+
+      if (savedUser) {
+        currentUser = JSON.parse(savedUser);
+      }
+      if (savedEnrolled) {
+        enrolledCourses = JSON.parse(savedEnrolled);
+      }
+      if (savedBooked) {
+        bookedMentors = JSON.parse(savedBooked);
+      }
+      if (savedCompleted) {
+        completedCourses = JSON.parse(savedCompleted);
+      }
+      if (savedCertificates) {
+        certificates = JSON.parse(savedCertificates);
+      }
+    }
+
+    function saveUserData() {
+      if (currentUser) {
+        localStorage.setItem('eduverse_user', JSON.stringify(currentUser));
+      }
+      localStorage.setItem('eduverse_enrolled', JSON.stringify(enrolledCourses));
+      localStorage.setItem('eduverse_booked', JSON.stringify(bookedMentors));
+      localStorage.setItem('eduverse_completed', JSON.stringify(completedCourses));
+      localStorage.setItem('eduverse_certificates', JSON.stringify(certificates));
+    }
+
+    // ==================== RENDER FUNCTIONS ====================
+    function renderCoursesPreviews() {
+      const container = document.getElementById('coursesScroll');
+      container.innerHTML = coursesData.slice(0, 4).map(course => `
+        <div class="course-preview-card glass-card">
+          <div class="course-preview-image">${course.icon}
+            <span class="course-preview-badge">${course.level}</span>
+          </div>
+          <div class="course-preview-content">
+            <h3>${course.title}</h3>
+            <p>${course.desc.substring(0, 60)}...</p>
+            <div class="course-preview-meta">
+              <span class="course-rating"><i class="fas fa-star"></i> ${course.rating}</span>
+              <span class="course-price">$${course.price}</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderMentorsPreviews() {
+      const container = document.getElementById('mentorsGridPreview');
+      container.innerHTML = mentorsData.slice(0, 4).map(mentor => `
+        <div class="mentor-preview-card glass-card">
+          <div class="mentor-avatar">${mentor.name.split(' ').map(n => n[0]).join('')}</div>
+          <h3>${mentor.name}</h3>
+          <p class="mentor-specialty">${mentor.specialty}</p>
+          <p>${mentor.bio.substring(0, 80)}...</p>
+        </div>
+      `).join('');
+    }
+
+    function renderCoursesGrid() {
+      const container = document.getElementById('coursesGrid');
+      container.innerHTML = coursesData.map(course => {
+        const isEnrolled = enrolledCourses.some(e => e.id === course.id);
+        const isCompleted = completedCourses.includes(course.id);
+        return `
+          <div class="course-card glass-card" onclick="openCourseModal(${course.id})">
+            <div class="course-image">${course.icon}
+              <span class="course-level">${course.level}</span>
+              ${isCompleted ? '<span class="course-enrolled-badge"><i class="fas fa-check"></i> Completed</span>' : isEnrolled ? '<span class="course-enrolled-badge"><i class="fas fa-play"></i> Enrolled</span>' : ''}
+            </div>
+            <div class="course-content">
+              <h3>${course.title}</h3>
+              <p>${course.desc}</p>
+              <div class="course-meta">
+                <span><i class="fas fa-clock"></i> ${course.duration}</span>
+                <span><i class="fas fa-book"></i> ${course.lessons} lessons</span>
+                <span><i class="fas fa-star" style="color: var(--warning)"></i> ${course.rating}</span>
+              </div>
+              <div class="course-footer">
+                <div class="course-instructor">
+                  <div class="instructor-avatar">${course.instructor.split(' ').map(n => n[0]).join('')}</div>
+                  <span class="instructor-name">${course.instructor}</span>
+                </div>
+                <span class="course-price">${isCompleted ? 'Completed' : isEnrolled ? 'Continue Learning' : '$' + course.price}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderMentorsGrid() {
+      const container = document.getElementById('mentorsGrid');
+      container.innerHTML = mentorsData.map(mentor => `
+        <div class="mentor-card glass-card" onclick="openMentorModal(${mentor.id})">
+          <div class="mentor-card-avatar">
+            ${mentor.name.split(' ').map(n => n[0]).join('')}
+            <div class="mentor-status"></div>
+          </div>
+          <h3>${mentor.name}</h3>
+          <p class="specialty">${mentor.specialty}</p>
+          <p>${mentor.bio.substring(0, 100)}...</p>
+          <div class="mentor-stats">
+            <div class="mentor-stat">
+              <div class="value">${(mentor.students / 1000).toFixed(1)}k</div>
+              <div class="label">Students</div>
+            </div>
+            <div class="mentor-stat">
+              <div class="value">${mentor.sessions}</div>
+              <div class="label">Sessions</div>
+            </div>
+          </div>
+          <div class="mentor-rating">
+            ${[...Array(5)].map((_, i) => `<i class="fas fa-star${i < Math.floor(mentor.rating) ? '' : '-half-alt'}"></i>`).join('')}
+            <span style="color: white; margin-left: 8px;">${mentor.rating}</span>
+          </div>
+          <button class="btn-gradient" onclick="event.stopPropagation(); openMentorModal(${mentor.id})">
+            <i class="fas fa-calendar-check"></i> Book Session - $${mentor.rate}/hr
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function updateDashboardStats() {
+      document.getElementById('enrolledCount').textContent = enrolledCourses.length;
+      document.getElementById('bookingsCount').textContent = bookedMentors.length;
+      document.getElementById('certificatesCount').textContent = certificates.length;
+      document.getElementById('profileCourses').textContent = enrolledCourses.length;
+      document.getElementById('profileCerts').textContent = certificates.length;
+    }
+
+    function updateProgressSection() {
+      const container = document.getElementById('progressCourses');
+      if (enrolledCourses.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <i class="fas fa-book-reader"></i>
+            <h3>No courses yet</h3>
+            <p>Enroll in a course to start learning</p>
+            <button class="btn-gradient" onclick="switchSection('courses', document.querySelector('[data-section=courses]'))">Browse Courses</button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = enrolledCourses.slice(0, 3).map(enrolled => {
+        const course = coursesData.find(c => c.id === enrolled.id);
+        const progress = calculateCourseProgress(enrolled.id);
+        const isCompleted = completedCourses.includes(course.id);
+        return `
+          <div class="progress-course" onclick="continueLearning(${enrolled.id})">
+            <div class="progress-course-icon">${course.icon}</div>
+            <div class="progress-course-info">
+              <h4>${course.title}</h4>
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: ${progress}%"></div>
+              </div>
+            </div>
+            <span class="progress-percentage">${isCompleted ? 'Completed' : progress + '%'}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateUpcomingSessions() {
+      const container = document.getElementById('upcomingSessions');
+      if (bookedMentors.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <i class="fas fa-calendar-alt"></i>
+            <h3>No sessions</h3>
+            <p>Book a mentor session</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = bookedMentors.slice(0, 3).map(booking => {
+        const mentor = mentorsData.find(m => m.id === booking.mentorId);
+        const date = new Date(booking.date);
+        return `
+          <div class="upcoming-item">
+            <div class="upcoming-date">
+              <div class="day">${date.getDate()}</div>
+              <div class="month">${date.toLocaleDateString('en-US', { month: 'short' })}</div>
+            </div>
+            <div class="upcoming-info">
+              <h4>${mentor.name}</h4>
+              <p>${booking.time} • ${mentor.specialty}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateEnrolledList() {
+      const container = document.getElementById('enrolledList');
+      if (enrolledCourses.length === 0) {
+        container.innerHTML = '<div class="empty-state"><p>No courses enrolled yet</p></div>';
+        return;
+      }
+
+      container.innerHTML = enrolledCourses.map(enrolled => {
+        const course = coursesData.find(c => c.id === enrolled.id);
+        const isCompleted = completedCourses.includes(course.id);
+        return `
+          <div class="enrolled-item">
+            <div class="enrolled-icon">${course.icon}</div>
+            <div class="enrolled-info">
+              <h4>${course.title}</h4>
+              <p>Enrolled: ${new Date(enrolled.enrolledAt).toLocaleDateString()}</p>
+            </div>
+            ${isCompleted ? '<button class="btn-secondary" onclick="viewCertificate(' + course.id + ')"><i class="fas fa-certificate"></i> View Certificate</button>' : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateBookedList() {
+      const container = document.getElementById('bookedList');
+      if (bookedMentors.length === 0) {
+        container.innerHTML = '<div class="empty-state"><p>No sessions booked yet</p></div>';
+        return;
+      }
+
+      container.innerHTML = bookedMentors.map(booking => {
+        const mentor = mentorsData.find(m => m.id === booking.mentorId);
+        return `
+          <div class="booked-item">
+            <div class="booked-icon">${mentor.name.split(' ').map(n => n[0]).join('')}</div>
+            <div class="booked-info">
+              <h4>${mentor.name}</h4>
+              <p>${new Date(booking.date).toLocaleDateString()} at ${booking.time}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================== NAVIGATION ====================
+    function showLanding() {
+      document.getElementById('landingPage').classList.remove('hidden');
+      document.getElementById('authPage').classList.add('hidden');
+      document.getElementById('dashboardPage').classList.add('hidden');
+    }
+
+    function showAuth(mode = 'login') {
+      document.getElementById('landingPage').classList.add('hidden');
+      document.getElementById('authPage').classList.remove('hidden');
+      document.getElementById('authPage').classList.add('fade-in');
+      switchAuthTab(mode);
+    }
+
+    function showDashboard() {
+      document.getElementById('landingPage').classList.add('hidden');
+      document.getElementById('authPage').classList.add('hidden');
+      document.getElementById('dashboardPage').classList.remove('hidden');
+      document.getElementById('dashboardPage').classList.add('fade-in');
+
+      updateUserDisplay();
+      renderCoursesGrid();
+      renderMentorsGrid();
+      updateDashboardStats();
+      updateProgressSection();
+      updateUpcomingSessions();
+      updateEnrolledList();
+      updateBookedList();
+    }
+
+    function updateUserDisplay() {
+      if (!currentUser) return;
+
+      const initials = currentUser.name.split(' ').map(n => n[0]).join('').toUpperCase();
+      document.getElementById('sidebarAvatar').textContent = initials;
+      document.getElementById('sidebarName').textContent = currentUser.name;
+      document.getElementById('welcomeName').textContent = currentUser.name.split(' ')[0];
+      document.getElementById('profileAvatar').textContent = initials;
+      document.getElementById('profileName').textContent = currentUser.name;
+      document.getElementById('profileEmail').textContent = currentUser.email;
+      document.getElementById('profileLocation').textContent = currentUser.location || 'Not set';
+      document.getElementById('profilePhone').textContent = currentUser.phone || 'Not set';
+    }
+
+    function switchSection(sectionId, linkElement) {
+      event.preventDefault();
+
+      document.querySelectorAll('.dashboard-section, .video-learning-section, .certificate-container').forEach(s => s.classList.remove('active'));
+      document.getElementById(sectionId + 'Section').classList.add('active');
+
+      document.querySelectorAll('.sidebar-nav a, .mobile-nav a').forEach(a => a.classList.remove('active'));
+      document.querySelectorAll(`[data-section="${sectionId}"]`).forEach(a => a.classList.add('active'));
+
+      if (window.innerWidth <= 768) {
+        document.getElementById('sidebar').classList.remove('mobile-open');
+      }
+    }
+
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const icon = document.getElementById('collapseIcon');
+      sidebar.classList.toggle('collapsed');
+      icon.classList.toggle('fa-chevron-left');
+      icon.classList.toggle('fa-chevron-right');
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('sidebar').classList.toggle('mobile-open');
+    }
+
+    // ==================== AUTHENTICATION ====================
+    function switchAuthTab(tab) {
+      const loginTab = document.getElementById('loginTab');
+      const signupTab = document.getElementById('signupTab');
+      const nameGroup = document.getElementById('nameGroup');
+      const confirmGroup = document.getElementById('confirmGroup');
+      const authOptions = document.getElementById('authOptions');
+      const authTitle = document.getElementById('authTitle');
+      const authSubtitle = document.getElementById('authSubtitle');
+      const authButton = document.getElementById('authButton');
+
+      if (tab === 'login') {
+        loginTab.classList.add('active');
+        signupTab.classList.remove('active');
+        nameGroup.classList.add('hidden');
+        confirmGroup.classList.add('hidden');
+        authOptions.classList.remove('hidden');
+        authTitle.textContent = 'Welcome Back';
+        authSubtitle.textContent = 'Sign in to continue your learning journey';
+        authButton.innerHTML = '<span>Sign In</span><i class="fas fa-arrow-right"></i>';
+      } else {
+        signupTab.classList.add('active');
+        loginTab.classList.remove('active');
+        nameGroup.classList.remove('hidden');
+        confirmGroup.classList.remove('hidden');
+        authOptions.classList.add('hidden');
+        authTitle.textContent = 'Create Account';
+        authSubtitle.textContent = 'Start your learning journey today';
+        authButton.innerHTML = '<span>Create Account</span><i class="fas fa-arrow-right"></i>';
+      }
+    }
+
+    function handleAuth(e) {
+      e.preventDefault();
+
+      const isSignup = document.getElementById('signupTab').classList.contains('active');
+      const email = document.getElementById('authEmail').value;
+      const password = document.getElementById('authPassword').value;
+      const name = document.getElementById('authName').value;
+      const confirm = document.getElementById('authConfirm').value;
+
+      let valid = true;
+
+      if (!email.includes('@')) {
+        document.getElementById('emailError').classList.add('show');
+        valid = false;
+      } else {
+        document.getElementById('emailError').classList.remove('show');
+      }
+
+      if (password.length < 6) {
+        document.getElementById('passwordError').classList.add('show');
+        valid = false;
+      } else {
+        document.getElementById('passwordError').classList.remove('show');
+      }
+
+      if (isSignup) {
+        if (!name.trim()) {
+          document.getElementById('nameError').classList.add('show');
+          valid = false;
+        } else {
+          document.getElementById('nameError').classList.remove('show');
+        }
+
+        if (password !== confirm) {
+          document.getElementById('confirmError').classList.add('show');
+          valid = false;
+        } else {
+          document.getElementById('confirmError').classList.remove('show');
+        }
+      }
+
+      if (!valid) return;
+
+      currentUser = {
+        name: isSignup ? name : 'John Doe',
+        email: email,
+        phone: '+1 234 567 8900',
+        location: 'San Francisco, CA',
+        createdAt: new Date().toISOString()
+      };
+
+      saveUserData();
+      showToast('success', isSignup ? 'Account Created!' : 'Welcome Back!', 'Redirecting to dashboard...');
+
+      setTimeout(() => {
+        showDashboard();
+      }, 1500);
+    }
+
+    function handleLogout() {
+      currentUser = null;
+      localStorage.removeItem('eduverse_user');
+      showToast('info', 'Logged Out', 'See you soon!');
+      setTimeout(() => {
+        showLanding();
+      }, 1000);
+    }
+
+    // ==================== MODALS ====================
+    function openModal(modalId) {
+      document.getElementById(modalId).classList.add('active');
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).classList.remove('active');
+    }
+
+    function openCourseModal(courseId) {
+      selectedCourse = coursesData.find(c => c.id === courseId);
+      const isEnrolled = enrolledCourses.some(e => e.id === courseId);
+      const isCompleted = completedCourses.includes(courseId);
+
+      const body = document.getElementById('courseModalBody');
+      body.innerHTML = `
+        <div class="course-detail-image">${selectedCourse.icon}</div>
+        <h2 class="course-detail-title">${selectedCourse.title}</h2>
+        <div class="course-detail-meta">
+          <span><i class="fas fa-clock"></i> ${selectedCourse.duration}</span>
+          <span><i class="fas fa-book"></i> ${selectedCourse.lessons} lessons</span>
+          <span><i class="fas fa-star" style="color: var(--warning)"></i> ${selectedCourse.rating} (${selectedCourse.reviews} reviews)</span>
+        </div>
+        <p class="course-detail-desc">${selectedCourse.desc}</p>
+        
+        <div class="chapters-list">
+          <h4><i class="fas fa-list"></i> Course Content</h4>
+          ${selectedCourse.chapters.map((ch, i) => `
+            <div class="chapter-item">
+              <div class="chapter-number">${i + 1}</div>
+              <span class="chapter-title">${ch}</span>
+              <span class="chapter-duration">${Math.floor(Math.random() * 4) + 2}h</span>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="course-detail-price">
+          <div>
+            <span class="price-label">Course Price</span>
+            <div class="price-value">${isCompleted ? 'Completed ✓' : isEnrolled ? 'Enrolled' : '$' + selectedCourse.price}</div>
+          </div>
+        </div>
+      `;
+
+      const enrollBtn = document.getElementById('enrollButton');
+      if (isCompleted) {
+        enrollBtn.innerHTML = '<i class="fas fa-certificate"></i> View Certificate';
+        enrollBtn.onclick = () => viewCertificate(courseId);
+      } else if (isEnrolled) {
+        enrollBtn.innerHTML = '<i class="fas fa-play"></i> Continue Learning';
+        enrollBtn.onclick = () => {
+          closeModal('courseModal');
+          continueLearning(courseId);
+        };
+      } else {
+        enrollBtn.innerHTML = '<i class="fas fa-shopping-cart"></i> Enroll Now - $' + selectedCourse.price;
+        enrollBtn.onclick = () => openPaymentModal('course');
+      }
+
+      openModal('courseModal');
+    }
+
+    function openMentorModal(mentorId) {
+      selectedMentor = mentorsData.find(m => m.id === mentorId);
+
+      const body = document.getElementById('mentorModalBody');
+      body.innerHTML = `
+        <div class="mentor-detail-header">
+          <div class="mentor-detail-avatar">${selectedMentor.name.split(' ').map(n => n[0]).join('')}</div>
+          <h3>${selectedMentor.name}</h3>
+          <p class="specialty">${selectedMentor.specialty}</p>
+          <div class="mentor-rating">
+            ${[...Array(5)].map((_, i) => `<i class="fas fa-star"></i>`).join('')}
+            <span style="color: white; margin-left: 8px;">${selectedMentor.rating} (${selectedMentor.reviews} reviews)</span>
+          </div>
+        </div>
+
+        <div class="mentor-detail-stats">
+          <div class="mentor-stat">
+            <div class="value">${(selectedMentor.students / 1000).toFixed(1)}k</div>
+            <div class="label">Students</div>
+          </div>
+          <div class="mentor-stat">
+            <div class="value">${selectedMentor.sessions}</div>
+            <div class="label">Sessions</div>
+          </div>
+          <div class="mentor-stat">
+            <div class="value">$${selectedMentor.rate}</div>
+            <div class="label">Per Hour</div>
+          </div>
+        </div>
+
+        <p class="mentor-detail-bio">${selectedMentor.bio}</p>
+
+        <div class="mentor-expertise">
+          <h4><i class="fas fa-code"></i> Expertise</h4>
+          <div class="expertise-tags">
+            ${selectedMentor.expertise.map(e => `<span class="expertise-tag">${e}</span>`).join('')}
+          </div>
+        </div>
+      `;
+
+      openModal('mentorModal');
+    }
+
+    function bookMentor() {
+      closeModal('mentorModal');
+      openTimeSlotModal();
+    }
+
+    function openTimeSlotModal() {
+      selectedDate = null;
+      selectedTime = null;
+
+      const datePicker = document.getElementById('datePicker');
+      const days = [];
+      for (let i = 1; i <= 7; i++) {
+        const date = new Date();
+        date.setDate(date.getDate() + i);
+        days.push({
+          dayName: date.toLocaleDateString('en-US', { weekday: 'short' }),
+          dayNum: date.getDate(),
+          fullDate: date.toISOString().split('T')[0]
+        });
+      }
+
+      datePicker.innerHTML = days.map(d => `
+        <div class="date-option" data-date="${d.fullDate}" onclick="selectDate(this, '${d.fullDate}')">
+          <div class="day-name">${d.dayName}</div>
+          <div class="day-num">${d.dayNum}</div>
+        </div>
+      `).join('');
+
+      const timeSlots = document.getElementById('timeSlots');
+      const times = ['09:00 AM', '10:00 AM', '11:00 AM', '01:00 PM', '02:00 PM', '03:00 PM', '04:00 PM', '05:00 PM'];
+      timeSlots.innerHTML = times.map(t => {
+        const disabled = Math.random() > 0.7;
+        return `<div class="time-slot ${disabled ? 'disabled' : ''}" onclick="${disabled ? '' : `selectTime(this, '${t}')`}">${t}</div>`;
+      }).join('');
+
+      document.getElementById('summaryMentor').textContent = selectedMentor.name;
+      document.getElementById('summaryPrice').textContent = '$' + selectedMentor.rate;
+      document.getElementById('confirmBookingBtn').disabled = true;
+
+      openModal('timeSlotModal');
+    }
+
+    function selectDate(element, date) {
+      document.querySelectorAll('.date-option').forEach(e => e.classList.remove('selected'));
+      element.classList.add('selected');
+      selectedDate = date;
+      document.getElementById('summaryDate').textContent = new Date(date).toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' });
+      updateConfirmButton();
+    }
+
+    function selectTime(element, time) {
+      if (element.classList.contains('disabled')) return;
+      document.querySelectorAll('.time-slot').forEach(e => e.classList.remove('selected'));
+      element.classList.add('selected');
+      selectedTime = time;
+      document.getElementById('summaryTime').textContent = time;
+      updateConfirmButton();
+    }
+
+    function updateConfirmButton() {
+      document.getElementById('confirmBookingBtn').disabled = !(selectedDate && selectedTime);
+    }
+
+    // ==================== VIDEO LEARNING ====================
+    function continueLearning(courseId) {
+      selectedCourse = coursesData.find(c => c.id === courseId);
+      currentChapter = 0;
+      videoProgress = 0;
+      isVideoPlaying = false;
+      
+      // Load watched chapters for this course
+      const enrolled = enrolledCourses.find(e => e.id === courseId);
+      watchedChapters = enrolled && enrolled.watchedChapters ? enrolled.watchedChapters : [];
+      
+      // Find the first unwatched chapter
+      for (let i = 0; i < selectedCourse.chapters.length; i++) {
+        if (!watchedChapters.includes(i)) {
+          currentChapter = i;
+          break;
+        }
+      }
+      
+      // Switch to video learning section
+      document.querySelectorAll('.dashboard-section').forEach(s => s.classList.remove('active'));
+      document.getElementById('videoLearningSection').classList.add('active');
+      
+      // Update video learning UI
+      document.getElementById('videoCourseTitle').textContent = selectedCourse.title;
+      updateVideoChapter();
+      renderVideoChaptersList();
+    }
+
+    function updateVideoChapter() {
+      document.getElementById('videoTitle').textContent = `Chapter ${currentChapter + 1}: ${selectedCourse.chapters[currentChapter]}`;
+      const duration = Math.floor(Math.random() * 30) + 10;
+      document.getElementById('videoDuration').textContent = `Duration: ${Math.floor(duration / 60)}:${duration % 60 < 10 ? '0' : ''}${duration % 60}`;
+      document.getElementById('totalTime').textContent = `${Math.floor(duration / 60)}:${duration % 60 < 10 ? '0' : ''}${duration % 60}`;
+      
+      // Reset video progress
+      videoProgress = 0;
+      updateVideoProgress();
+      
+      // Update play button
+      document.getElementById('playPauseBtn').innerHTML = '<i class="fas fa-play"></i>';
+      isVideoPlaying = false;
+      
+      // Update course progress
+      updateCourseProgress();
+    }
+
+    function renderVideoChaptersList() {
+      const container = document.getElementById('videoChaptersList');
+      container.innerHTML = selectedCourse.chapters.map((chapter, index) => {
+        const isWatched = watchedChapters.includes(index);
+        const isCurrent = index === currentChapter;
+        
+        return `
+          <div class="chapter-item ${isWatched ? 'completed' : ''} ${isCurrent ? 'active' : ''}" onclick="selectChapter(${index})">
+            <div class="chapter-checkbox">
+              ${isWatched ? '<i class="fas fa-check"></i>' : ''}
+            </div>
+            <div class="chapter-info">
+              <h4>Chapter ${index + 1}: ${chapter}</h4>
+              <p>${Math.floor(Math.random() * 30) + 10} minutes</p>
+            </div>
+            <div class="chapter-duration">
+              ${isWatched ? 'Watched' : isCurrent ? 'Current' : 'Not watched'}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectChapter(index) {
+      if (index === currentChapter) return;
+      currentChapter = index;
+      updateVideoChapter();
+      renderVideoChaptersList();
+    }
+
+    function playVideo() {
+      isVideoPlaying = true;
+      document.getElementById('playPauseBtn').innerHTML = '<i class="fas fa-pause"></i>';
+      
+      // Simulate video playing with progress
+      const duration = Math.floor(Math.random() * 30) + 10;
+      const interval = setInterval(() => {
+        if (!isVideoPlaying) {
+          clearInterval(interval);
+          return;
+        }
+        
+        videoProgress += 1;
+        updateVideoProgress();
+        
+        if (videoProgress >= 100) {
+          clearInterval(interval);
+          isVideoPlaying = false;
+          document.getElementById('playPauseBtn').innerHTML = '<i class="fas fa-play"></i>';
+          markAsWatched();
+        }
+      }, duration * 10);
+    }
+
+    function togglePlayPause() {
+      if (isVideoPlaying) {
+        isVideoPlaying = false;
+        document.getElementById('playPauseBtn').innerHTML = '<i class="fas fa-play"></i>';
+      } else {
+        playVideo();
+      }
+    }
+
+    function updateVideoProgress() {
+      document.getElementById('videoProgressFill').style.width = videoProgress + '%';
+      
+      // Update current time
+      const duration = Math.floor(Math.random() * 30) + 10;
+      const currentSeconds = Math.floor((videoProgress / 100) * duration);
+      const minutes = Math.floor(currentSeconds / 60);
+      const seconds = currentSeconds % 60;
+      document.getElementById('currentTime').textContent = `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+    }
+
+    function markAsWatched() {
+      if (!watchedChapters.includes(currentChapter)) {
+        watchedChapters.push(currentChapter);
+        
+        // Update enrolled course data
+        const enrolled = enrolledCourses.find(e => e.id === selectedCourse.id);
+        if (enrolled) {
+          enrolled.watchedChapters = watchedChapters;
+          saveUserData();
+        }
+        
+        // Check if course is completed
+        if (watchedChapters.length === selectedCourse.chapters.length) {
+          completeCourse(selectedCourse.id);
+        } else {
+          // Move to next chapter
+          if (currentChapter < selectedCourse.chapters.length - 1) {
+            currentChapter++;
+            updateVideoChapter();
+            renderVideoChaptersList();
+          }
+        }
+      }
+    }
+
+    function nextVideo() {
+      if (currentChapter < selectedCourse.chapters.length - 1) {
+        currentChapter++;
+        updateVideoChapter();
+        renderVideoChaptersList();
+      }
+    }
+
+    function updateCourseProgress() {
+      const progress = calculateCourseProgress(selectedCourse.id);
+      document.getElementById('courseProgressPercentage').textContent = `${progress}% Complete`;
+    }
+
+    function calculateCourseProgress(courseId) {
+      const course = coursesData.find(c => c.id === courseId);
+      const enrolled = enrolledCourses.find(e => e.id === courseId);
+      
+      if (!enrolled || !enrolled.watchedChapters) return 0;
+      
+      return Math.floor((enrolled.watchedChapters.length / course.chapters.length) * 100);
+    }
+
+    function completeCourse(courseId) {
+      if (!completedCourses.includes(courseId)) {
+        completedCourses.push(courseId);
+        
+        // Generate certificate
+        const certificateId = `EDU-${new Date().getFullYear()}-${Math.floor(Math.random() * 10000).toString().padStart(5, '0')}`;
+        const certificate = {
+          id: certificateId,
+          courseId: courseId,
+          userId: currentUser.email,
+          issuedDate: new Date().toISOString(),
+          verified: true
+        };
+        
+        certificates.push(certificate);
+        saveUserData();
+        
+        showToast('success', 'Course Completed!', 'Your certificate has been generated.');
+        
+        // Show certificate
+        setTimeout(() => {
+          viewCertificate(courseId);
+        }, 1500);
+      }
+    }
+
+    // ==================== CERTIFICATE ====================
+    function viewCertificate(courseId) {
+      const course = coursesData.find(c => c.id === courseId);
+      const certificate = certificates.find(c => c.courseId === courseId && c.userId === currentUser.email);
+      
+      if (!certificate) return;
+      
+      // Switch to certificate section
+      document.querySelectorAll('.dashboard-section, .video-learning-section').forEach(s => s.classList.remove('active'));
+      document.getElementById('certificateSection').classList.add('active');
+      
+      // Update certificate UI
+      document.getElementById('certificateRecipient').textContent = currentUser.name;
+      document.getElementById('certificateCourse').textContent = course.title;
+      document.getElementById('certificateDate').textContent = `Completed on ${new Date(certificate.issuedDate).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}`;
+      document.getElementById('certificateId').textContent = `Certificate ID: ${certificate.id}`;
+    }
+
+    function downloadCertificate() {
+      // In a real app, this would generate and download a PDF
+      showToast('info', 'Download Started', 'Your certificate is being prepared for download.');
+      
+      // Simulate download
+      setTimeout(() => {
+        showToast('success', 'Download Complete', 'Certificate has been downloaded to your device.');
+      }, 2000);
+    }
+
+    function shareCertificate() {
+      // In a real app, this would open a share dialog
+      showToast('info', 'Share Certificate', 'Share link copied to clipboard!');
+    }
+
+    // ==================== PAYMENT ====================
+    function openPaymentModal(type) {
+      paymentType = type;
+
+      if (type === 'course') {
+        closeModal('courseModal');
+        document.getElementById('paymentItemName').textContent = selectedCourse.title;
+        document.getElementById('paymentItemPrice').textContent = '$' + selectedCourse.price;
+        document.getElementById('paymentTotal').textContent = '$' + selectedCourse.price;
+      } else {
+        closeModal('timeSlotModal');
+        document.getElementById('paymentItemName').textContent = `Session with ${selectedMentor.name}`;
+        document.getElementById('paymentItemPrice').textContent = '$' + selectedMentor.rate;
+        document.getElementById('paymentTotal').textContent = '$' + selectedMentor.rate;
+      }
+
+      openModal('paymentModal');
+    }
+
+    function selectPayment(element, method) {
+      document.querySelectorAll('.payment-option').forEach(e => e.classList.remove('selected'));
+      element.classList.add('selected');
+      selectedPaymentMethod = method;
+    }
+
+    function processPayment() {
+      closeModal('paymentModal');
+
+      const processing = document.getElementById('processingOverlay');
+      processing.classList.add('active');
+
+      setTimeout(() => {
+        processing.classList.remove('active');
+
+        if (paymentType === 'course') {
+          // Check if already enrolled
+          const isEnrolled = enrolledCourses.some(e => e.id === selectedCourse.id);
+          
+          if (!isEnrolled) {
+            enrolledCourses.push({
+              id: selectedCourse.id,
+              enrolledAt: new Date().toISOString(),
+              watchedChapters: []
+            });
+          }
+          
+          document.getElementById('successText').textContent = 'Payment Successful!';
+          document.getElementById('successSubtext').textContent = `You are now enrolled in "${selectedCourse.title}"`;
+        } else {
+          bookedMentors.push({
+            mentorId: selectedMentor.id,
+            date: selectedDate,
+            time: selectedTime,
+            bookedAt: new Date().toISOString()
+          });
+          document.getElementById('successText').textContent = 'Booking Confirmed!';
+          document.getElementById('successSubtext').textContent = `Your session with ${selectedMentor.name} is booked`;
+        }
+
+        saveUserData();
+        document.getElementById('successOverlay').classList.add('active');
+      }, 2500);
+    }
+
+    function closeSuccessOverlay() {
+      document.getElementById('successOverlay').classList.remove('active');
+      updateDashboardStats();
+      updateProgressSection();
+      updateUpcomingSessions();
+      updateEnrolledList();
+      updateBookedList();
+      renderCoursesGrid();
+    }
+
+    // ==================== PROFILE ====================
+    function openEditProfile() {
+      document.getElementById('editName').value = currentUser.name;
+      document.getElementById('editEmail').value = currentUser.email;
+      document.getElementById('editPhone').value = currentUser.phone || '';
+      document.getElementById('editLocation').value = currentUser.location || '';
+      openModal('editProfileModal');
+    }
+
+    function saveProfile(e) {
+      e.preventDefault();
+
+      currentUser.name = document.getElementById('editName').value;
+      currentUser.email = document.getElementById('editEmail').value;
+      currentUser.phone = document.getElementById('editPhone').value;
+      currentUser.location = document.getElementById('editLocation').value;
+
+      saveUserData();
+      updateUserDisplay();
+      closeModal('editProfileModal');
+      showToast('success', 'Profile Updated', 'Your changes have been saved');
+    }
+
+    // ==================== UTILITIES ====================
+    function filterCourses(query) {
+      const cards = document.querySelectorAll('#coursesGrid .course-card');
+      cards.forEach(card => {
+        const title = card.querySelector('h3').textContent.toLowerCase();
+        if (title.includes(query.toLowerCase())) {
+          card.style.display = '';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    function filterMentors(query) {
+      const cards = document.querySelectorAll('#mentorsGrid .mentor-card');
+      cards.forEach(card => {
+        const name = card.querySelector('h3').textContent.toLowerCase();
+        const specialty = card.querySelector('.specialty').textContent.toLowerCase();
+        if (name.includes(query.toLowerCase()) || specialty.includes(query.toLowerCase())) {
+          card.style.display = '';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    function showToast(type, title, message) {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = 'toast';
+      toast.innerHTML = `
+        <div class="toast-icon ${type}"><i class="fas fa-${type === 'success' ? 'check' : type === 'error' ? 'times' : 'info'}"></i></div>
+        <div class="toast-content">
+          <h4>${title}</h4>
+          <p>${message}</p>
+        </div>
+      `;
+      container.appendChild(toast);
+
+      setTimeout(() => toast.classList.add('show'), 10);
+      setTimeout(() => {
+        toast.classList.remove('show');
+        setTimeout(() => toast.remove(), 400);
+      }, 3000);
+    }
+
+    // Ripple effect for buttons
+    document.addEventListener('click', (e) => {
+      if (e.target.classList.contains('btn-gradient')) {
+        const btn = e.target;
+        const ripple = document.createElement('span');
+        ripple.className = 'ripple';
+        const rect = btn.getBoundingClientRect();
+        ripple.style.left = (e.clientX - rect.left) + 'px';
+        ripple.style.top = (e.clientY - rect.top) + 'px';
+        btn.appendChild(ripple);
+        setTimeout(() => ripple.remove(), 600);
+      }
+    });
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9c1535e8e02f7fd4',t:'MTc2ODk4MTcyMC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
